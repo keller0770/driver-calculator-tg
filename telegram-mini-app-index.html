@@ -1,0 +1,3688 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Зарплата">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1118'/%3E%3Cstop offset='100%25' stop-color='%23162232'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='22' y='46' width='136' height='88' rx='16' fill='%2310b981' fill-opacity='0.22' stroke='%2310b981' stroke-width='5'/%3E%3Ccircle cx='90' cy='90' r='22' fill='%2310b981' fill-opacity='0.3' stroke='%2310b981' stroke-width='4'/%3E%3Ctext x='90' y='99' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23f1f5f9'%3E%E2%82%BD%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1118'/%3E%3Crect x='22' y='46' width='136' height='88' rx='16' fill='%2310b981' fill-opacity='0.22' stroke='%2310b981' stroke-width='5'/%3E%3Ccircle cx='90' cy='90' r='22' fill='%2310b981' fill-opacity='0.3' stroke='%2310b981' stroke-width='4'/%3E%3Ctext x='90' y='99' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23f1f5f9'%3E%E2%82%BD%3C/text%3E%3C/svg%3E">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" id="metaThemeColor" content="#0b1118">
+  <title>Калькулятор водителя — Сдельная зарплата</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition: 0.18s ease;
+      --max-w: 680px;
+
+      --bg-app: #0b1118;
+      --bg-header: rgba(15, 22, 32, 0.96);
+      --bg-card: #141d28;
+      --bg-card-2: #1a2636;
+      --bg-input: #0e151f;
+      --bg-btn-sec: #213044;
+      --bg-btn-sec-hover: #2b3e57;
+      --border: #243347;
+      --border-focus: #38bdf8;
+
+      --text-main: #f1f5f9;
+      --text-sec: #94a3b8;
+      --text-muted: #64748b;
+
+      --green: #10b981;
+      --green-hover: #059669;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.34);
+
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --blue-border: rgba(56, 189, 248, 0.34);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.38);
+
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --red-border: rgba(244, 63, 94, 0.34);
+
+      --smile-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.14) 0%, rgba(20, 184, 166, 0.12) 100%);
+      --smile-border: rgba(168, 85, 247, 0.44);
+      --smile-accent: #c084fc;
+      --smile-badge-bg: linear-gradient(135deg, #9333ea 0%, #0d9488 100%);
+
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --shadow-nav: 0 -4px 20px rgba(0, 0, 0, 0.38);
+      --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.96);
+      --bg-card: #ffffff;
+      --bg-card-2: #f8fafc;
+      --bg-input: #f1f5f9;
+      --bg-btn-sec: #e2e8f0;
+      --bg-btn-sec-hover: #cbd5e1;
+      --border: #dbe4ef;
+      --border-focus: #0284c7;
+
+      --text-main: #0f172a;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+
+      --green: #059669;
+      --green-hover: #047857;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --green-border: rgba(5, 150, 105, 0.32);
+
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.1);
+      --blue-border: rgba(2, 132, 199, 0.3);
+
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.38);
+
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.1);
+      --red-border: rgba(225, 29, 72, 0.28);
+
+      --smile-bg: linear-gradient(135deg, rgba(147, 51, 234, 0.08) 0%, rgba(13, 148, 136, 0.08) 100%);
+      --smile-border: rgba(147, 51, 234, 0.36);
+      --smile-accent: #7e22ce;
+      --smile-badge-bg: linear-gradient(135deg, #7e22ce 0%, #0f766e 100%);
+
+      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --shadow-nav: 0 -2px 14px rgba(15, 23, 42, 0.08);
+      --shadow-modal: 0 18px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      height: auto;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.45;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    input[type="date"],
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 46px;
+      line-height: 46px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-sec);
+      display: block;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .desktop-nav .nav-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .desktop-nav .nav-btn.active {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .theme-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-btn-sec);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-nav);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-nav .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: var(--radius-sm);
+      color: var(--text-sec);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .mobile-nav .nav-btn.active {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .main-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 12px calc(144px + env(safe-area-inset-bottom));
+      touch-action: pan-y;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+      white-space: nowrap;
+    }
+
+    .badge-pill.green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .badge-pill.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      color: var(--amber);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .edit-banner.visible { display: flex; }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+    .field-group:last-child { margin-bottom: 0; }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .field-hint {
+      font-size: 0.77rem;
+      color: var(--text-sec);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    .rate-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sec);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .quick-date-btn {
+      height: 46px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-btn-sec);
+      color: var(--text-sec);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .quick-date-btn.active {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+    }
+
+    .zero-rate-hint {
+      display: none;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--blue-soft);
+      border: 1px dashed var(--blue-border);
+      color: var(--blue);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    .zero-rate-hint.visible {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .inline-rate-link {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 800;
+      padding: 0;
+      display: inline;
+      text-align: left;
+    }
+
+    .toggle-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toggle-card.duty-active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .toggle-card.smile-active {
+      background: var(--smile-bg);
+      border-color: var(--smile-border);
+    }
+
+    .toggle-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-card-sub {
+      font-size: 0.84rem;
+      color: var(--text-sec);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .toggle-card.duty-active .toggle-card-sub { color: var(--amber); }
+    .toggle-card.smile-active .toggle-card-sub { color: var(--smile-accent); }
+
+    .switch {
+      position: relative;
+      width: 56px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-btn-sec);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .switch.green-switch input:checked + .switch-track {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(24px);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stepper-hours {
+      display: grid;
+      grid-template-columns: 54px 1fr 54px 54px;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .step-btn {
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--bg-btn-sec);
+      color: var(--text-main);
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .step-btn.sm-text { font-size: 0.92rem; }
+    .step-btn:hover { background: var(--bg-btn-sec-hover); }
+    .step-btn.plus {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .step-input {
+      width: 100%;
+      height: 48px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 0 6px;
+      outline: none;
+    }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .zone-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .zone-card.has-value {
+      border-color: var(--green-border);
+    }
+
+    .zone-top {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 8px;
+    }
+
+    .zone-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-rate {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sec);
+    }
+
+    .zone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-1 { background: #38bdf8; }
+    .dot-2 { background: #10b981; }
+    .dot-3 { background: #f59e0b; }
+    .dot-4 { background: #a855f7; }
+
+    .zone-stepper {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .zone-stepper .step-btn,
+    .zone-stepper .step-input {
+      height: 44px;
+      border-radius: 11px;
+    }
+
+    .zone-stepper .step-input {
+      font-size: 1.08rem;
+      padding: 0 2px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-btn-sec);
+      color: var(--text-sec);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .chip-btn.active {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .chip-btn.danger-chip {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .accordion-btn .chevron { transition: transform 0.2s ease; }
+    .accordion-btn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+    .accordion-body {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-2);
+      border: 1px dashed var(--border);
+    }
+
+    .accordion-body.open { display: block; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .input-suffix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-suffix-wrap .text-input {
+      padding-right: 48px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-sec);
+      pointer-events: none;
+    }
+
+    .summary-card {
+      border: 1.5px solid var(--green-border);
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-card-2) 100%);
+    }
+
+    .breakdown-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .breakdown-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .breakdown-name { color: var(--text-sec); }
+    .breakdown-name strong { color: var(--text-main); }
+    .breakdown-val { font-weight: 800; white-space: nowrap; }
+    .breakdown-val.amber-val { color: var(--amber); }
+
+    .total-panel {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .total-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .total-lbl { font-size: 0.92rem; font-weight: 700; color: var(--text-sec); }
+    .total-big { font-size: 1.8rem; font-weight: 900; color: var(--green); }
+    .total-net { font-size: 1.18rem; font-weight: 800; color: var(--text-main); }
+
+    .sticky-total-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(66px + env(safe-area-inset-bottom));
+      width: calc(100% - 24px);
+      max-width: calc(var(--max-w) - 24px);
+      z-index: 45;
+      background: var(--bg-header);
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 9px 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-total-bar.visible { display: flex; }
+    .sticky-total-info { min-width: 0; cursor: pointer; }
+    .sticky-total-label { font-size: 0.74rem; color: var(--text-sec); font-weight: 700; }
+    .sticky-total-val { font-size: 1.18rem; font-weight: 900; color: var(--green); }
+
+    .btn {
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary { background: var(--green); color: #ffffff; }
+    .btn-primary:hover { background: var(--green-hover); }
+    .btn-amber { background: var(--amber); color: #0f172a; }
+    .btn-sec { background: var(--bg-btn-sec); color: var(--text-main); }
+    .btn-sec:hover { background: var(--bg-btn-sec-hover); }
+    .btn-danger-soft { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .btn-danger { background: var(--red); color: #ffffff; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.82rem; border-radius: var(--radius-sm); }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    /* Единый стиль и выравнивание стрелочек сворачивания разделов */
+    .collapsible-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .collapsible-head .card-title {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .collapsible-head-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 1;
+    }
+    .collapse-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-btn-sec);
+      color: var(--text-sec);
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: transform 0.2s ease, background var(--transition), color var(--transition);
+    }
+    .collapsible-head:hover .collapse-arrow {
+      background: var(--bg-btn-sec-hover);
+      color: var(--text-main);
+    }
+    .card.is-collapsed .card-header { margin-bottom: 0 !important; }
+    .card.is-collapsed .collapse-body { display: none !important; }
+    .card.is-collapsed .collapse-arrow { transform: rotate(-90deg); }
+
+    .period-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 9px 11px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+      min-width: 195px;
+    }
+
+    .month-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-btn-sec);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-title { font-size: 1rem; font-weight: 800; text-transform: capitalize; text-align: center; }
+
+    .all-time-btn {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-btn-sec);
+      color: var(--text-sec);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .all-time-btn.active {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .fin-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .fin-card.fin-green { background: var(--green-soft); border-color: var(--green-border); }
+    .fin-card.fin-blue { background: var(--blue-soft); border-color: var(--blue-border); }
+    .fin-card-lbl { font-size: 0.75rem; color: var(--text-sec); font-weight: 700; }
+    .fin-card-val { font-size: 1.24rem; font-weight: 900; margin-top: 3px; word-break: break-word; }
+    .fin-card.fin-green .fin-card-val { color: var(--green); }
+    .fin-card.fin-blue .fin-card-val { color: var(--blue); }
+    .fin-card-val.neg { color: var(--red) !important; }
+    .fin-card-val.amber { color: var(--amber); }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mini-kpi {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .mini-kpi-lbl { font-size: 0.76rem; color: var(--text-sec); font-weight: 600; }
+    .mini-kpi-val { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+    .mini-kpi-sub { font-size: 0.75rem; color: var(--amber); font-weight: 700; margin-top: 2px; }
+
+    .payout-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .payout-strip-main { font-size: 0.87rem; font-weight: 700; color: var(--text-main); }
+    .payout-strip-sub { font-size: 0.76rem; color: var(--text-sec); margin-top: 2px; }
+
+    .payout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 480px) {
+      .payout-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .payout-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .payout-box.is-today { border-color: var(--green-border); background: var(--green-soft); }
+    .payout-box-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .payout-kind { font-size: 0.78rem; font-weight: 800; color: var(--text-sec); text-transform: uppercase; }
+    .payout-status {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-soft);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .payout-status.today { background: var(--green); color: #ffffff; }
+    .payout-status.past { background: var(--bg-input); color: var(--text-muted); }
+    .payout-date-val { font-size: 1.06rem; font-weight: 900; }
+    .payout-shift-note { font-size: 0.76rem; color: var(--amber); font-weight: 700; }
+    .payout-regular-note { font-size: 0.76rem; color: var(--text-sec); font-weight: 600; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 8px;
+      user-select: none;
+    }
+
+    .advance-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .advance-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+    .advance-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+
+    .smile-summary-box {
+      background: var(--smile-bg);
+      border: 1.5px solid var(--smile-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .work-summary-list { display: flex; flex-direction: column; gap: 8px; }
+    .work-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .work-row-title { font-weight: 700; font-size: 0.9rem; }
+    .work-row-sub { font-size: 0.78rem; color: var(--text-sec); margin-top: 2px; }
+    .work-row-sum { font-weight: 800; font-size: 0.98rem; white-space: nowrap; }
+
+    .shift-cards { display: flex; flex-direction: column; gap: 11px; }
+    .shift-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+    .shift-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+    .shift-item-date { font-weight: 800; font-size: 0.98rem; }
+    .shift-item-day { font-size: 0.78rem; color: var(--text-sec); text-transform: capitalize; }
+    .shift-item-gross { font-size: 1.18rem; font-weight: 900; color: var(--green); text-align: right; }
+    .shift-item-net { font-size: 0.77rem; color: var(--text-sec); text-align: right; }
+
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .tag.tag-smile { background: var(--smile-badge-bg); border: none; color: #ffffff; }
+    .tag.tag-duty { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .tag.tag-hours { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
+
+    .shift-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 28px 14px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-sec);
+    }
+
+    .rates-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .info-callout {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--smile-bg);
+      border: 1px solid var(--smile-border);
+      font-size: 0.84rem;
+      margin: 12px 0;
+    }
+    .info-callout.amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .currency-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cur-btn {
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      color: var(--text-sec);
+    }
+    .cur-btn.active { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-modal);
+    }
+    .modal-title { margin: 0 0 8px; font-size: 1.08rem; font-weight: 800; }
+    .modal-text { margin: 0 0 18px; font-size: 0.9rem; color: var(--text-sec); }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: calc(100% - 24px);
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .toast.error { border-left-color: var(--red); }
+    .toast.warning { border-left-color: var(--amber); }
+    .toast.info { border-left-color: var(--blue); }
+
+    @media (min-width: 520px) {
+      .rates-grid { grid-template-columns: repeat(2, 1fr); }
+      .zone-stepper { grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 7px; }
+      .zone-top { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 680px) {
+      .mobile-nav { display: none; }
+      .desktop-nav { display: flex; }
+      .main-wrap { padding: 20px 16px 96px; }
+      .sticky-total-bar { bottom: 16px; }
+      .toast-wrap { bottom: 22px; left: auto; right: 22px; transform: none; }
+    }
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Калькулятор водителя</h1>
+          <span class="brand-sub">Telegram Mini App • <span id="dbStatusBadge" style="color:var(--green); font-weight:700;">Облако TG</span></span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Разделы">
+        <button type="button" class="nav-btn active" data-tab="shift">Смена</button>
+        <button type="button" class="nav-btn" data-tab="journal">Журнал</button>
+        <button type="button" class="nav-btn" data-tab="rates">Ставки</button>
+      </nav>
+
+      <button type="button" class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
+        <svg id="iconAuto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+          <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ВКЛАДКА 1: СМЕНА -->
+    <section id="tab-shift" class="tab-section active">
+      <div id="editBanner" class="edit-banner">
+        <span id="editBannerText">Редактирование смены</span>
+        <button type="button" class="btn btn-sec btn-sm" id="cancelEditBtn">Отмена</button>
+      </div>
+
+      <button type="button" class="payout-strip" id="nextPayoutStrip" title="Открыть график выплат в журнале">
+        <div>
+          <div class="payout-strip-main" id="nextPayoutMain">Ближайшая выплата: расчёт…</div>
+          <div class="payout-strip-sub" id="nextPayoutSub">Аванс 22-го · Зарплата 6-го (перенос с выходных на пт)</div>
+        </div>
+        <span class="payout-status" id="nextPayoutBadge">—</span>
+      </button>
+
+      <button type="button" class="zero-rate-hint" id="topZeroHourHintBtn">
+        <span>Укажите ставку за час в «Ставках» для расчёта почасовой оплаты</span>
+      </button>
+
+      <div class="card">
+        <label class="field-label" for="shiftDate">Дата смены</label>
+        <div class="date-row">
+          <input type="date" id="shiftDate" class="text-input">
+          <button type="button" class="quick-date-btn" id="btnDateToday">Сегодня</button>
+          <button type="button" class="quick-date-btn" id="btnDateYesterday">Вчера</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Часы работы (обычные)</h2>
+          <span class="rate-tag" id="lblRateHour">0 ₽ / ч</span>
+        </div>
+        <input type="hidden" id="shiftHours" value="0">
+
+        <div style="padding:10px; border-radius:var(--radius-md); background:var(--bg-card-2); border:1px solid var(--border);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:0.82rem; color:var(--text-sec); font-weight:700;">
+            <span>Точное время:</span>
+            <span id="exactTimeLabel" style="color:var(--blue);">0 ч 00 мин</span>
+          </div>
+          <div class="two-col">
+            <div class="input-suffix-wrap">
+              <input type="number" id="shiftExactHours" class="text-input" min="0" max="72" step="1" inputmode="numeric" value="0" aria-label="Часы">
+              <span class="input-suffix">ч</span>
+            </div>
+            <div class="input-suffix-wrap">
+              <input type="number" id="shiftExactMinutes" class="text-input" min="0" max="59" step="1" inputmode="numeric" value="0" aria-label="Минуты">
+              <span class="input-suffix">мин</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="accordion-btn" id="timeHelperBtn" aria-expanded="false">
+          <span>⏱ По времени (начало — конец)</span>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="accordion-body" id="timeHelperBody">
+          <div class="two-col" style="margin-bottom:10px;">
+            <div>
+              <label class="field-label" for="timeStart">Начало</label>
+              <input type="time" id="timeStart" class="text-input" value="08:00">
+            </div>
+            <div>
+              <label class="field-label" for="timeEnd">Конец</label>
+              <input type="time" id="timeEnd" class="text-input" value="18:30">
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.8rem; color:var(--text-sec); font-weight:700; margin-bottom:6px;">Вычет обеда / перерыва:</div>
+            <div class="quick-chips" id="lunchBreakChips" style="margin-top:0;">
+              <button type="button" class="chip-btn lunch-chip active" data-break="0">Без вычета</button>
+              <button type="button" class="chip-btn lunch-chip" data-break="30">−30 мин</button>
+              <button type="button" class="chip-btn lunch-chip" data-break="60">−1 ч</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
+            <span id="timeHelperResult" style="font-size:0.86rem; color:var(--text-sec);">Получается: <strong>10,5 ч</strong></span>
+            <button type="button" class="btn btn-primary btn-sm" id="applyTimeBtn">Подставить</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Дежурный водитель -->
+      <label class="card toggle-card" id="dutyCard" for="shiftDuty">
+        <div class="toggle-card-top">
+          <div>
+            <div class="toggle-card-title">⚡ Дежурный водитель</div>
+            <div class="toggle-card-sub" id="dutyCardSub">+1 349 ₽ фиксированная доплата</div>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="shiftDuty">
+            <span class="switch-track"></span>
+          </div>
+        </div>
+      </label>
+
+      <!-- Основные точки МФ 1–4 -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Основные точки — МФ (Москва 1–4)</h2>
+          <span class="badge-pill green" id="mfTotalBadge">МФ: 0 шт.</span>
+        </div>
+
+        <div class="zones-grid">
+          <div class="zone-card" id="boxMf1">
+            <div class="zone-top">
+              <span class="zone-name"><span class="zone-dot dot-1"></span>МФ 1</span>
+              <span class="zone-rate" id="lblRateMf1">1 273,45 ₽</span>
+            </div>
+            <div class="zone-stepper">
+              <button type="button" class="step-btn" data-target="shiftMf1" data-step="-1">−</button>
+              <input type="number" id="shiftMf1" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+              <button type="button" class="step-btn plus" data-target="shiftMf1" data-step="1">+</button>
+            </div>
+          </div>
+
+          <div class="zone-card" id="boxMf2">
+            <div class="zone-top">
+              <span class="zone-name"><span class="zone-dot dot-2"></span>МФ 2</span>
+              <span class="zone-rate" id="lblRateMf2">1 512,23 ₽</span>
+            </div>
+            <div class="zone-stepper">
+              <button type="button" class="step-btn" data-target="shiftMf2" data-step="-1">−</button>
+              <input type="number" id="shiftMf2" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+              <button type="button" class="step-btn plus" data-target="shiftMf2" data-step="1">+</button>
+            </div>
+          </div>
+
+          <div class="zone-card" id="boxMf3">
+            <div class="zone-top">
+              <span class="zone-name"><span class="zone-dot dot-3"></span>МФ 3</span>
+              <span class="zone-rate" id="lblRateMf3">1 837,23 ₽</span>
+            </div>
+            <div class="zone-stepper">
+              <button type="button" class="step-btn" data-target="shiftMf3" data-step="-1">−</button>
+              <input type="number" id="shiftMf3" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+              <button type="button" class="step-btn plus" data-target="shiftMf3" data-step="1">+</button>
+            </div>
+          </div>
+
+          <div class="zone-card" id="boxMf4">
+            <div class="zone-top">
+              <span class="zone-name"><span class="zone-dot dot-4"></span>МФ 4</span>
+              <span class="zone-rate" id="lblRateMf4">2 156,12 ₽</span>
+            </div>
+            <div class="zone-stepper">
+              <button type="button" class="step-btn" data-target="shiftMf4" data-step="-1">−</button>
+              <input type="number" id="shiftMf4" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+              <button type="button" class="step-btn plus" data-target="shiftMf4" data-step="1">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ползунок «Улыбка радуги» (только фиксация факта) -->
+      <label class="card toggle-card" id="smileToggleCard" for="shiftSmileFlag">
+        <div class="toggle-card-top">
+          <div>
+            <div class="toggle-card-title">🌈 Улыбка радуги</div>
+            <div class="toggle-card-sub" id="smileToggleSub">Отметить факт «Улыбка радуги» в смене</div>
+          </div>
+          <div class="switch green-switch">
+            <input type="checkbox" id="shiftSmileFlag">
+            <span class="switch-track"></span>
+          </div>
+        </div>
+      </label>
+
+      <!-- Доп. работы и тара -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Доп. работы и тара</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="shiftExtraPoint">
+            <span>Дополнительная точка</span>
+            <span class="rate-tag" id="lblRateExtra">790 ₽</span>
+          </label>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-target="shiftExtraPoint" data-step="-1">−</button>
+            <input type="number" id="shiftExtraPoint" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+            <button type="button" class="step-btn plus" data-target="shiftExtraPoint" data-step="1">+</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="shiftPallet">
+            <span>Самовыгруз (палеты)</span>
+            <span class="rate-tag" id="lblRatePallet">72,83 ₽ / пал</span>
+          </label>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-target="shiftPallet" data-step="-1">−</button>
+            <input type="number" id="shiftPallet" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+            <button type="button" class="step-btn plus" data-target="shiftPallet" data-step="1">+</button>
+          </div>
+          <div class="quick-chips">
+            <button type="button" class="chip-btn quick-add-btn" data-target="shiftPallet" data-add="5">+5</button>
+            <button type="button" class="chip-btn quick-add-btn" data-target="shiftPallet" data-add="10">+10</button>
+            <button type="button" class="chip-btn quick-add-btn" data-target="shiftPallet" data-add="15">+15</button>
+            <button type="button" class="chip-btn danger-chip" id="resetPalletBtn">Сброс</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="shiftTare">
+            <span>Оборотная тара (ОТ)</span>
+            <span class="rate-tag" id="lblRateTare">790 ₽</span>
+          </label>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-target="shiftTare" data-step="-1">−</button>
+            <input type="number" id="shiftTare" class="step-input" min="0" step="1" inputmode="numeric" value="0">
+            <button type="button" class="step-btn plus" data-target="shiftTare" data-step="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Итоговая карточка смены -->
+      <div class="card summary-card" id="shiftSummaryCard">
+        <div class="card-header">
+          <h2 class="card-title">Детализация и итог смены</h2>
+          <span class="badge-pill" id="summaryHoursBadge">0 ч</span>
+        </div>
+
+        <ul class="breakdown-list" id="shiftBreakdownList">
+          <li style="text-align:center; color:var(--text-muted); font-size:0.88rem; padding:6px 0;">
+            Выберите точки, часы или дежурство, чтобы увидеть расчёт
+          </li>
+        </ul>
+
+        <div class="total-panel">
+          <div class="total-line">
+            <span class="total-lbl">Начислено:</span>
+            <span class="total-big" id="shiftGrossVal">0 ₽</span>
+          </div>
+          <div class="total-line" id="shiftNetLine" style="display:none;">
+            <span class="total-lbl" id="shiftNetLbl">На руки (−13%):</span>
+            <span class="total-net" id="shiftNetVal">0 ₽</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="saveShiftBtn">
+            <span id="saveShiftBtnText">Сохранить смену</span>
+          </button>
+          <button type="button" class="btn btn-sec" id="resetShiftBtn">Сбросить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ЖУРНАЛ -->
+    <section id="tab-journal" class="tab-section">
+      <div class="period-bar">
+        <div class="month-nav">
+          <button type="button" class="month-arrow" id="prevMonthBtn" aria-label="Предыдущий период">←</button>
+          <div class="month-title" id="periodTitle">Декабрь 2026</div>
+          <button type="button" class="month-arrow" id="nextMonthBtn" aria-label="Следующий период">→</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="all-time-btn active" id="monthModeBtn">Месяц</button>
+          <button type="button" class="all-time-btn" id="weekModeBtn">Неделя</button>
+          <button type="button" class="all-time-btn" id="allTimeBtn">Всё время</button>
+        </div>
+      </div>
+
+      <div class="card" id="cardPayouts">
+        <div class="card-header collapsible-head" data-collapse="cardPayouts" style="margin-bottom:10px;">
+          <h2 class="card-title" id="payoutSectionTitle">График выплат</h2>
+          <span class="badge-pill" id="payoutRuleBadge">22-е и 6-е · пт при вых.</span>
+          <span class="collapse-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="collapse-body">
+          <div class="payout-grid" id="payoutGrid"></div>
+        </div>
+      </div>
+
+      <div class="card" id="cardFinance">
+        <div class="card-header collapsible-head" data-collapse="cardFinance" style="margin-bottom:10px;">
+          <h2 class="card-title">Финансы за период</h2>
+          <div class="collapsible-head-meta">
+            <span class="badge-pill green" id="jHeadEarnedBadge">0 ₽</span>
+            <span class="badge-pill amber" id="jHeadAdvBadge">Аванс: 0 ₽</span>
+            <span class="badge-pill" id="jTaxBadge">Без налога</span>
+          </div>
+          <span class="collapse-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="collapse-body">
+          <div class="finance-grid">
+            <div class="fin-card fin-green">
+              <div class="fin-card-lbl">Начислено</div>
+              <div class="fin-card-val" id="jGrossTotal">0 ₽</div>
+            </div>
+            <div class="fin-card">
+              <div class="fin-card-lbl" id="jNetLbl">К выплате (на руки)</div>
+              <div class="fin-card-val" id="jNetTotal">0 ₽</div>
+            </div>
+            <div class="fin-card">
+              <div class="fin-card-lbl">Выдано авансов</div>
+              <div class="fin-card-val amber" id="jAdvSumCard">0 ₽</div>
+            </div>
+            <div class="fin-card fin-blue">
+              <div class="fin-card-lbl">Остаток к выплате</div>
+              <div class="fin-card-val" id="jRemainder">0 ₽</div>
+            </div>
+          </div>
+
+          <div class="hero-meta-grid">
+            <div class="mini-kpi">
+              <div class="mini-kpi-lbl">Всего смен</div>
+              <div class="mini-kpi-val" id="jShiftCount">0</div>
+              <div class="mini-kpi-sub" id="jDutyMeta">Дежурств: 0</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-lbl">Всего часов</div>
+              <div class="mini-kpi-val" id="jTotalHours">0 ч</div>
+              <div class="mini-kpi-sub" id="jHoursMeta" style="color:var(--text-sec);">Обычные: 0 ч</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="cardStats">
+        <div class="card-header collapsible-head" data-collapse="cardStats">
+          <h2 class="card-title">Статистика за период</h2>
+          <span class="collapse-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="collapse-body">
+          <div class="smile-summary-box">
+            <strong style="font-size:0.88rem;">🌈 Улыбка радуги</strong>
+            <span class="badge-pill" id="jSmileCount">0 смен</span>
+          </div>
+          <div id="jWorkChartBox" style="margin-bottom:12px;"></div>
+          <div class="work-summary-list" id="jWorkSummaryList"></div>
+        </div>
+      </div>
+
+      <div class="card" id="cardAdvances">
+        <div class="card-header collapsible-head" data-collapse="cardAdvances" style="margin-bottom:10px;">
+          <h2 class="card-title" id="advSectionTitle">Авансы за период</h2>
+          <div class="collapsible-head-meta">
+            <button type="button" class="chip-btn" id="btnFillAdvDate" style="padding:5px 10px; font-size:0.78rem;">Дата аванса</button>
+            <span class="badge-pill amber" id="advTotalBadge">0 ₽</span>
+          </div>
+          <span class="collapse-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="collapse-body">
+          <div id="advanceList" class="advance-list"></div>
+          <div class="advance-form-grid">
+            <input type="date" id="advDate" class="text-input" aria-label="Дата аванса">
+            <div class="input-suffix-wrap">
+              <input type="number" id="advAmount" class="text-input" min="0" step="any" inputmode="decimal" placeholder="Сумма аванса">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
+            <input type="text" id="advNote" class="text-input" maxlength="80" placeholder="Комментарий">
+            <button type="button" class="btn btn-primary" id="addAdvanceBtn" style="min-height:46px; padding:0 16px;">+ Аванс</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сворачиваемый блок «Сохранённые смены» -->
+      <div class="card" id="cardShiftsList">
+        <div class="card-header collapsible-head" data-collapse="cardShiftsList" style="margin-bottom:10px;">
+          <h2 class="card-title" id="jListTitle">Сохранённые смены (0)</h2>
+          <button type="button" class="btn btn-sec btn-sm" id="exportCsvBtn">Excel (CSV)</button>
+          <span class="collapse-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="collapse-body">
+          <div id="shiftListContainer" class="shift-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: СТАВКИ -->
+    <section id="tab-rates" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Тарифы и расценки</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rateHour">Часовая ставка</label>
+          <div class="input-suffix-wrap">
+            <input type="number" id="rateHour" class="text-input" min="0" step="0.01" inputmode="decimal">
+            <span class="input-suffix cur-lbl">₽</span>
+          </div>
+        </div>
+
+        <div class="rates-grid" style="margin-top:12px;">
+          <div class="field-group">
+            <label class="field-label" for="rateMf1">МФ 1 (Москва 1)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="rateMf1" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="rateMf2">МФ 2 (Москва 2)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="rateMf2" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="rateMf3">МФ 3 (Москва 3)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="rateMf3" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="rateMf4">МФ 4 (Москва 4)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="rateMf4" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:12px;">
+          <label class="field-label" for="rateDutyPay">Дежурный водитель — фикс. доплата</label>
+          <div class="input-suffix-wrap">
+            <input type="number" id="rateDutyPay" class="text-input" min="0" step="0.01" inputmode="decimal">
+            <span class="input-suffix cur-lbl">₽</span>
+          </div>
+        </div>
+
+        <div class="info-callout amber" id="dutyRatePreviewBox">
+          ⚡ Дежурство: фиксированная доплата к смене.
+        </div>
+
+        <div class="rates-grid">
+          <div class="field-group">
+            <label class="field-label" for="rateExtraPoint">Дополнительная точка</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="rateExtraPoint" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ratePallet">Самовыгруз (за 1 палет)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="ratePallet" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="rateTare">Оборотная тара (ОТ)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="rateTare" class="text-input" min="0" step="0.01" inputmode="decimal">
+              <span class="input-suffix cur-lbl">₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Налог, валюта и график выплат</h2>
+        </div>
+
+        <div class="rates-grid">
+          <div class="field-group">
+            <label class="field-label" for="taxPercentInput">Налог / НДФЛ (%)</label>
+            <div class="input-suffix-wrap">
+              <input type="number" id="taxPercentInput" class="text-input" min="0" max="99" step="0.1" inputmode="decimal">
+              <span class="input-suffix">%</span>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn tax-chip" data-tax="0">0%</button>
+              <button type="button" class="chip-btn tax-chip" data-tax="13">13%</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Валюта</label>
+            <div class="currency-grid" id="currencyGrid">
+              <button type="button" class="cur-btn active" data-cur="₽">₽</button>
+              <button type="button" class="cur-btn" data-cur="BYN">BYN</button>
+              <button type="button" class="cur-btn" data-cur="$">$</button>
+              <button type="button" class="cur-btn" data-cur="€">€</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <div class="rates-grid">
+            <div class="field-group">
+              <label class="field-label" for="payAdvanceDay">День аванса</label>
+              <input type="number" id="payAdvanceDay" class="text-input" min="1" max="31" step="1" inputmode="numeric">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="paySalaryDay">День зарплаты (след. мес.)</label>
+              <input type="number" id="paySalaryDay" class="text-input" min="1" max="31" step="1" inputmode="numeric">
+            </div>
+          </div>
+          <label class="toggle-row" for="payShiftWeekend">
+            <span>Переносить с выходных на пятницу</span>
+            <span class="switch green-switch">
+              <input type="checkbox" id="payShiftWeekend" checked>
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="stack-btns">
+          <button type="button" class="btn btn-primary" id="saveRatesBtn">Сохранить ставки и настройки</button>
+          <button type="button" class="btn btn-sec" id="recalcMonthBtn">Пересчитать текущий месяц</button>
+          <button type="button" class="btn btn-sec" id="recalcAllBtn">Пересчитать все смены</button>
+          <button type="button" class="btn btn-danger-soft" id="resetDefaultRatesBtn">Сбросить к заводским</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Резервная копия</h2>
+        </div>
+        <div class="two-col">
+          <button type="button" class="btn btn-sec" id="exportJsonBtn">Скачать JSON</button>
+          <button type="button" class="btn btn-sec" id="importJsonBtn">Загрузить JSON</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;">
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+          <button type="button" class="btn btn-sec" id="copyJsonBtn">Скопировать бэкап</button>
+          <button type="button" class="btn btn-sec" id="pasteJsonToggleBtn">Вставить бэкап</button>
+        </div>
+        <div id="pasteBackupBox" style="display:none; margin-top:10px; padding:10px; border-radius:var(--radius-md); background:var(--bg-card-2); border:1px dashed var(--border);">
+          <label class="field-label" for="pasteJsonTextarea">Вставьте скопированный текст бэкапа:</label>
+          <textarea id="pasteJsonTextarea" rows="4" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-main); font-size:0.85rem; resize:vertical;" placeholder='{"app":"driver_salary_clean",...}'></textarea>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="applyPasteJsonBtn">Восстановить</button>
+            <button type="button" class="btn btn-sec btn-sm" id="cancelPasteJsonBtn">Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-total-bar" id="stickyTotalBar">
+    <div class="sticky-total-info" id="stickyTotalJump">
+      <div class="sticky-total-label" id="stickyTotalSub">Итого за смену • 0 ч</div>
+      <div class="sticky-total-val" id="stickyTotalVal">0 ₽</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="stickySaveBtn">Сохранить</button>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Мобильное меню">
+    <button type="button" class="nav-btn active" data-tab="shift"><span>Смена</span></button>
+    <button type="button" class="nav-btn" data-tab="journal"><span>Журнал</span></button>
+    <button type="button" class="nav-btn" data-tab="rates"><span>Ставки</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle">Подтверждение</h3>
+      <p class="modal-text" id="modalText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sec btn-sm" id="modalCancelBtn">Отмена</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modalOkBtn">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'driver_salary_clean_v1';
+      const DRAFT_KEY = 'driver_salary_clean_draft_v1';
+      const COLLAPSE_KEY = 'driver_salary_clean_collapsed_v1';
+
+      const MONTHS_RU = [
+        'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+        'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+      ];
+      const WEEKDAYS_RU = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+      const WEEKDAYS_SHORT_RU = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+
+      const DEFAULT_PAYOUT = { advanceDay: 22, salaryDay: 6, shiftWeekend: true };
+      const DEFAULT_RATES = {
+        hour: 0,
+        mf1: 1273.45,
+        mf2: 1512.23,
+        mf3: 1837.23,
+        mf4: 2156.12,
+        extraPoint: 790,
+        dutyPay: 1349,
+        pallet: 72.83,
+        tare: 790
+      };
+
+      function createDefaultState() {
+        return {
+          updatedAt: 0,
+          theme: 'auto',
+          settings: {
+            currency: '₽',
+            taxPercent: 0,
+            rates: Object.assign({}, DEFAULT_RATES),
+            payout: Object.assign({}, DEFAULT_PAYOUT)
+          },
+          shifts: [],
+          advances: []
+        };
+      }
+
+      let state = loadState();
+      let collapsedCards = loadCollapsed();
+      let editingShiftId = null;
+      let activeTab = 'shift';
+
+      const nowDate = new Date();
+      let selYear = nowDate.getFullYear();
+      let selMonth = nowDate.getMonth();
+      let periodMode = 'month';
+      let isAllTime = false;
+      let selWeekStart = getMondayOfDate(nowDate);
+      let modalCallback = null;
+
+      function getMondayOfDate(d) {
+        const out = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const day = out.getDay();
+        const diff = day === 0 ? -6 : 1 - day;
+        out.setDate(out.getDate() + diff);
+        return out;
+      }
+
+      function getWeekBounds(monDate) {
+        const start = new Date(monDate.getFullYear(), monDate.getMonth(), monDate.getDate());
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+        return { start, end, startISO: toISODate(start), endISO: toISODate(end) };
+      }
+
+      function formatWeekRangeTitle(monDate) {
+        const b = getWeekBounds(monDate);
+        const sD = String(b.start.getDate()).padStart(2, '0');
+        const sM = String(b.start.getMonth() + 1).padStart(2, '0');
+        const eD = String(b.end.getDate()).padStart(2, '0');
+        const eM = String(b.end.getMonth() + 1).padStart(2, '0');
+        return `Неделя ${sD}.${sM} — ${eD}.${eM}`;
+      }
+
+      function toKopecks(val) {
+        return Math.round((Number(val || 0) + Number.EPSILON) * 100);
+      }
+
+      function fromKopecks(kop) {
+        return Math.round(kop) / 100;
+      }
+
+      function round2(val) {
+        return fromKopecks(toKopecks(val));
+      }
+
+      function roundHours(val) {
+        return Math.round((Number(val || 0) + Number.EPSILON) * 10000) / 10000;
+      }
+
+      function formatHoursExact(hoursVal) {
+        const hTotal = Math.max(0, Number(hoursVal || 0));
+        const totalMins = Math.round(hTotal * 60);
+        const hh = Math.floor(totalMins / 60);
+        const mm = totalMins % 60;
+        if (totalMins === 0) return '0 ч';
+        if (mm === 0) return `${hh} ч`;
+        return `${hh} ч ${String(mm).padStart(2, '0')} мин`;
+      }
+
+      function clampNum(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function formatNumber(val, forceDecimals) {
+        const num = round2(val || 0);
+        const neg = num < 0;
+        const abs = Math.abs(num);
+        const fixed = abs.toFixed(2);
+        const parts = fixed.split('.');
+        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        let decPart = parts[1];
+        if (!forceDecimals) {
+          if (decPart === '00') decPart = '';
+          else if (decPart.endsWith('0')) decPart = decPart.slice(0, 1);
+        }
+        return (neg ? '−' : '') + intPart + (decPart ? ',' + decPart : '');
+      }
+
+      function formatMoney(val, currency) {
+        return `${formatNumber(val)} ${currency || state.settings.currency}`;
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toISODate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getTodayISO() { return toISODate(new Date()); }
+      function getYesterdayISO() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return toISODate(d);
+      }
+
+      function parseISODate(iso) {
+        const p = String(iso || '').split('-').map(Number);
+        if (p.length !== 3 || p.some(isNaN)) return new Date();
+        return new Date(p[0], p[1] - 1, p[2]);
+      }
+
+      function formatDateRu(iso) {
+        const d = parseISODate(iso);
+        return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+      }
+
+      function formatShortDate(d) {
+        return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getWeekdayRu(iso) {
+        return WEEKDAYS_RU[parseISODate(iso).getDay()];
+      }
+
+      function getMonthPrefix(year, monthIndex) {
+        return `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+      }
+
+      function sanitizeRates(raw) {
+        const r = raw || {};
+        return {
+          hour: round2(clampNum(r.hour ?? r.hourRate, 0, 1e6, DEFAULT_RATES.hour)),
+          mf1: round2(clampNum(r.mf1, 0, 1e6, DEFAULT_RATES.mf1)),
+          mf2: round2(clampNum(r.mf2, 0, 1e6, DEFAULT_RATES.mf2)),
+          mf3: round2(clampNum(r.mf3, 0, 1e6, DEFAULT_RATES.mf3)),
+          mf4: round2(clampNum(r.mf4, 0, 1e6, DEFAULT_RATES.mf4)),
+          extraPoint: round2(clampNum(r.extraPoint, 0, 1e6, DEFAULT_RATES.extraPoint)),
+          dutyPay: round2(clampNum(r.dutyPay ?? r.dutyBonus, 0, 1e6, DEFAULT_RATES.dutyPay)),
+          pallet: round2(clampNum(r.pallet, 0, 1e6, DEFAULT_RATES.pallet)),
+          tare: round2(clampNum(r.tare, 0, 1e6, DEFAULT_RATES.tare))
+        };
+      }
+
+      function sanitizePayout(raw) {
+        const p = raw || {};
+        return {
+          advanceDay: Math.floor(clampNum(p.advanceDay, 1, 31, DEFAULT_PAYOUT.advanceDay)),
+          salaryDay: Math.floor(clampNum(p.salaryDay, 1, 31, DEFAULT_PAYOUT.salaryDay)),
+          shiftWeekend: p.shiftWeekend !== undefined ? Boolean(p.shiftWeekend) : DEFAULT_PAYOUT.shiftWeekend
+        };
+      }
+
+      function normalizeState(parsed) {
+        const def = createDefaultState();
+        if (!parsed || typeof parsed !== 'object') return def;
+        const cur = ['₽', 'BYN', '$', '€'].includes(parsed.settings?.currency) ? parsed.settings.currency : '₽';
+        const tax = round2(clampNum(parsed.settings?.taxPercent, 0, 99, 0));
+        const rates = sanitizeRates(parsed.settings?.rates);
+        const payout = sanitizePayout(parsed.settings?.payout);
+
+        const shifts = Array.isArray(parsed.shifts) ? parsed.shifts.map(s => {
+          const snap = sanitizeRates(s.ratesSnapshot || rates);
+          const item = {
+            id: String(s.id || ('sh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+            createdAt: Number(s.createdAt || Date.now()),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(s.date)) ? s.date : getTodayISO(),
+            isDuty: Boolean(s.isDuty),
+            isSmile: Boolean(s.isSmile || (((s.smileMf1 || 0) + (s.smileMf2 || 0) + (s.smileMf3 || 0) + (s.smileMf4 || 0)) > 0)),
+            regularHours: roundHours(clampNum(s.regularHours ?? s.hours ?? 0, 0, 72, 0)),
+            mf1: Math.floor(clampNum(s.mf1, 0, 999, 0)),
+            mf2: Math.floor(clampNum(s.mf2, 0, 999, 0)),
+            mf3: Math.floor(clampNum(s.mf3, 0, 999, 0)),
+            mf4: Math.floor(clampNum(s.mf4, 0, 999, 0)),
+            extraPoint: Math.floor(clampNum(s.extraPoint, 0, 999, 0)),
+            pallet: Math.floor(clampNum(s.pallet, 0, 9999, 0)),
+            tare: Math.floor(clampNum(s.tare, 0, 9999, 0)),
+            ratesSnapshot: snap
+          };
+          item.grossTotal = computeShiftDetails(item, snap, tax).gross;
+          return item;
+        }) : [];
+
+        const advances = Array.isArray(parsed.advances) ? parsed.advances
+          .filter(a => a && Number(a.amount) > 0)
+          .map(a => ({
+            id: String(a.id || ('adv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? a.date : getTodayISO(),
+            amount: round2(clampNum(a.amount, 0, 1e8, 0)),
+            note: String(a.note || '').slice(0, 80),
+            marked: a.marked !== undefined ? Boolean(a.marked) : true
+          })) : [];
+
+        return {
+          updatedAt: Number(parsed.updatedAt || 0),
+          theme: ['auto', 'light', 'dark'].includes(parsed.theme) ? parsed.theme : 'auto',
+          settings: { currency: cur, taxPercent: tax, rates, payout },
+          shifts,
+          advances
+        };
+      }
+
+      const NAME_BACKUP_PREFIX = 'DRIVER_CALC_STATE_V1:';
+      const IDB_NAME = 'DriverCalculatorDB';
+      const IDB_STORE = 'kv_store';
+      let idbHandle = null;
+
+      // --- ИНТЕГРАЦИЯ С TELEGRAM MINI APP И CLOUDSTORAGE ---
+      const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      const TG_CLOUD_CHUNK_PREFIX = 'dc_v1_c_';
+      const TG_CLOUD_META_KEY = 'dc_v1_meta';
+      const TG_CHUNK_SIZE = 2800; // с запасом под UTF-8 (лимит Telegram CloudStorage ~4096 байт на ключ)
+
+      function isTgCloudAvailable() {
+        return Boolean(tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === 'function');
+      }
+
+      function tgHaptic(type) {
+        try {
+          if (tg && tg.HapticFeedback) {
+            if (type === 'success' || type === 'warning' || type === 'error') {
+              tg.HapticFeedback.notificationOccurred(type);
+            } else {
+              tg.HapticFeedback.impactOccurred('light');
+            }
+          }
+        } catch (e) {}
+      }
+
+      function initTelegramWebApp() {
+        if (!tg) return;
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.disableVerticalSwipes === 'function') {
+            tg.disableVerticalSwipes(); // Защита от случайного закрытия/свайпа вниз
+          }
+          if (typeof tg.setHeaderColor === 'function') {
+            tg.setHeaderColor(state.theme === 'light' ? '#ffffff' : '#0f1620');
+          }
+        } catch (e) {}
+      }
+
+      function saveStateToTgCloud(serialized) {
+        if (!isTgCloudAvailable()) return;
+        try {
+          const chunks = [];
+          for (let i = 0; i < serialized.length; i += TG_CHUNK_SIZE) {
+            chunks.push(serialized.slice(i, i + TG_CHUNK_SIZE));
+          }
+          const meta = JSON.stringify({ n: chunks.length, updatedAt: state.updatedAt || Date.now() });
+          setDbStatus('Синхронизация...', false);
+          chunks.forEach((chunk, idx) => {
+            tg.CloudStorage.setItem(TG_CLOUD_CHUNK_PREFIX + idx, chunk, () => {});
+          });
+          tg.CloudStorage.setItem(TG_CLOUD_META_KEY, meta, (err) => {
+            if (!err) setDbStatus('Облако TG ✓', true);
+            else setDbStatus('Локальная БД', true);
+          });
+        } catch (e) {}
+      }
+
+      function loadStateFromTgCloud() {
+        return new Promise((resolve) => {
+          if (!isTgCloudAvailable()) { resolve(null); return; }
+          try {
+            tg.CloudStorage.getItem(TG_CLOUD_META_KEY, (err, metaRaw) => {
+              if (err || !metaRaw) { resolve(null); return; }
+              let meta;
+              try { meta = JSON.parse(metaRaw); } catch (e) { resolve(null); return; }
+              if (!meta || !meta.n || meta.n < 1) { resolve(null); return; }
+              const keys = [];
+              for (let i = 0; i < meta.n; i++) keys.push(TG_CLOUD_CHUNK_PREFIX + i);
+              tg.CloudStorage.getItems(keys, (err2, values) => {
+                if (err2 || !values) { resolve(null); return; }
+                let full = '';
+                for (let i = 0; i < meta.n; i++) {
+                  const part = values[TG_CLOUD_CHUNK_PREFIX + i];
+                  if (typeof part !== 'string') { resolve(null); return; }
+                  full += part;
+                }
+                resolve(full);
+              });
+            });
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+
+      function setDbStatus(text, isOk) {
+        const el = document.getElementById('dbStatusBadge');
+        if (!el) return;
+        el.textContent = text;
+        el.style.color = isOk ? 'var(--green)' : 'var(--amber)';
+      }
+
+      function openAppIDB() {
+        return new Promise((resolve) => {
+          if (idbHandle) { resolve(idbHandle); return; }
+          if (!window.indexedDB) { resolve(null); return; }
+          try {
+            const req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = (e) => {
+              idbHandle = e.target.result;
+              resolve(idbHandle);
+            };
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbPut(key, val) {
+        openAppIDB().then((db) => {
+          if (!db) return;
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => setDbStatus('Сохранено в БД', true);
+          } catch (e) {}
+        });
+      }
+
+      function idbGet(key) {
+        return openAppIDB().then((db) => new Promise((resolve) => {
+          if (!db) { resolve(null); return; }
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        }));
+      }
+
+      function readRawStorage(key) {
+        let fromLS = null;
+        let fromName = null;
+        try {
+          if (window.localStorage) {
+            fromLS = window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        if (key === STORAGE_KEY) {
+          try {
+            if (typeof window.name === 'string' && window.name.indexOf(NAME_BACKUP_PREFIX) === 0) {
+              fromName = window.name.slice(NAME_BACKUP_PREFIX.length);
+            }
+          } catch (e) {}
+        }
+        if (key === STORAGE_KEY && fromLS && fromName) {
+          try {
+            const pLS = JSON.parse(fromLS);
+            const pName = JSON.parse(fromName);
+            return (Number(pName.updatedAt || 0) > Number(pLS.updatedAt || 0)) ? fromName : fromLS;
+          } catch (e) {}
+        }
+        return fromLS || fromName || null;
+      }
+
+      function writeRawStorage(key, val) {
+        let saved = false;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+            saved = true;
+          }
+        } catch (e) {}
+        if (key === STORAGE_KEY) {
+          try {
+            if (typeof window.name === 'string') {
+              window.name = NAME_BACKUP_PREFIX + val;
+              saved = true;
+            }
+          } catch (e) {}
+        }
+        idbPut(key, val);
+        return saved;
+      }
+
+      function loadState() {
+        try {
+          const raw = readRawStorage(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          return normalizeState(JSON.parse(raw));
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          state.updatedAt = Date.now();
+          const serialized = JSON.stringify(state);
+          writeRawStorage(STORAGE_KEY, serialized);
+          if (isTgCloudAvailable()) {
+            saveStateToTgCloud(serialized);
+          } else {
+            setDbStatus('Сохранено в БД', true);
+          }
+        } catch (e) {}
+      }
+
+      async function hydrateFromIDBOnStart() {
+        if (navigator.storage && navigator.storage.persist) {
+          try { await navigator.storage.persist(); } catch (e) {}
+        }
+        const idbStateRaw = await idbGet(STORAGE_KEY);
+        if (idbStateRaw) {
+          try {
+            const idbParsed = normalizeState(JSON.parse(idbStateRaw));
+            const hasMoreData = (idbParsed.updatedAt > (state.updatedAt || 0)) ||
+              (state.shifts.length === 0 && idbParsed.shifts.length > 0) ||
+              (state.advances.length === 0 && idbParsed.advances.length > 0);
+            if (hasMoreData) {
+              state = idbParsed;
+              try { if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+              try { window.name = NAME_BACKUP_PREFIX + JSON.stringify(state); } catch (e) {}
+              applyTheme(state.theme);
+              populateRatesForm();
+              refreshShiftRateLabels();
+              refreshShiftSummary();
+              renderJournal();
+              setDbStatus('Восстановлено из БД', true);
+            } else if ((state.updatedAt || 0) > 0) {
+              idbPut(STORAGE_KEY, JSON.stringify(state));
+            }
+          } catch (e) {}
+        } else if ((state.updatedAt || 0) > 0 || state.shifts.length > 0 || state.advances.length > 0) {
+          idbPut(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        // Проверяем облако Telegram (высший приоритет, если там более свежая копия)
+        const tgRaw = await loadStateFromTgCloud();
+        if (tgRaw) {
+          try {
+            const tgParsed = normalizeState(JSON.parse(tgRaw));
+            const tgIsNewer = (tgParsed.updatedAt > (state.updatedAt || 0)) ||
+              (state.shifts.length === 0 && tgParsed.shifts.length > 0) ||
+              (state.advances.length === 0 && tgParsed.advances.length > 0);
+            if (tgIsNewer) {
+              state = tgParsed;
+              try { if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+              try { window.name = NAME_BACKUP_PREFIX + JSON.stringify(state); } catch (e) {}
+              idbPut(STORAGE_KEY, JSON.stringify(state));
+              applyTheme(state.theme);
+              populateRatesForm();
+              refreshShiftRateLabels();
+              refreshShiftSummary();
+              renderJournal();
+              setDbStatus('Облако TG ✓', true);
+            } else if ((state.updatedAt || 0) > (tgParsed.updatedAt || 0)) {
+              saveStateToTgCloud(JSON.stringify(state));
+            } else {
+              setDbStatus('Облако TG ✓', true);
+            }
+          } catch (e) {}
+        } else if (isTgCloudAvailable() && (state.shifts.length > 0 || state.advances.length > 0 || (state.updatedAt || 0) > 0)) {
+          saveStateToTgCloud(JSON.stringify(state));
+        }
+
+        const idbDraftRaw = await idbGet(DRAFT_KEY);
+        if (idbDraftRaw && !editingShiftId) {
+          try {
+            if (window.localStorage && !window.localStorage.getItem(DRAFT_KEY)) {
+              window.localStorage.setItem(DRAFT_KEY, idbDraftRaw);
+              restoreDraft();
+              refreshShiftSummary();
+            }
+          } catch (e) {}
+        }
+      }
+
+      function loadCollapsed() {
+        try {
+          return JSON.parse(readRawStorage(COLLAPSE_KEY) || '{}') || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveCollapsed() {
+        try {
+          writeRawStorage(COLLAPSE_KEY, JSON.stringify(collapsedCards));
+        } catch (e) {}
+      }
+
+      function saveDraft() {
+        try {
+          if (editingShiftId) { try { window.localStorage.removeItem(DRAFT_KEY); } catch (e) {} return; }
+          const draft = {
+            date: document.getElementById('shiftDate').value,
+            isDuty: document.getElementById('shiftDuty').checked,
+            isSmile: document.getElementById('shiftSmileFlag').checked,
+            regularHours: document.getElementById('shiftHours').value,
+            mf1: document.getElementById('shiftMf1').value,
+            mf2: document.getElementById('shiftMf2').value,
+            mf3: document.getElementById('shiftMf3').value,
+            mf4: document.getElementById('shiftMf4').value,
+            extraPoint: document.getElementById('shiftExtraPoint').value,
+            pallet: document.getElementById('shiftPallet').value,
+            tare: document.getElementById('shiftTare').value
+          };
+          writeRawStorage(DRAFT_KEY, JSON.stringify(draft));
+        } catch (e) {}
+      }
+
+      function restoreDraft() {
+        try {
+          if (editingShiftId) return;
+          const raw = readRawStorage(DRAFT_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (!d || typeof d !== 'object') return;
+          if (d.date) document.getElementById('shiftDate').value = d.date;
+          document.getElementById('shiftDuty').checked = Boolean(d.isDuty);
+          document.getElementById('shiftSmileFlag').checked = Boolean(d.isSmile);
+          if (d.regularHours !== undefined) document.getElementById('shiftHours').value = d.regularHours;
+          if (d.mf1 !== undefined) document.getElementById('shiftMf1').value = d.mf1;
+          if (d.mf2 !== undefined) document.getElementById('shiftMf2').value = d.mf2;
+          if (d.mf3 !== undefined) document.getElementById('shiftMf3').value = d.mf3;
+          if (d.mf4 !== undefined) document.getElementById('shiftMf4').value = d.mf4;
+          if (d.extraPoint !== undefined) document.getElementById('shiftExtraPoint').value = d.extraPoint;
+          if (d.pallet !== undefined) document.getElementById('shiftPallet').value = d.pallet;
+          if (d.tare !== undefined) document.getElementById('shiftTare').value = d.tare;
+        } catch (e) {}
+      }
+
+      function clearDraft() {
+        try { if (window.localStorage) window.localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        idbPut(DRAFT_KEY, '');
+      }
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = `toast ${type || 'success'}`;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      function openModal(opts) {
+        document.getElementById('modalTitle').textContent = opts.title;
+        document.getElementById('modalText').textContent = opts.text;
+        const okBtn = document.getElementById('modalOkBtn');
+        okBtn.textContent = opts.confirmText || 'Подтвердить';
+        okBtn.className = opts.danger ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm';
+        modalCallback = opts.onConfirm;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('confirmModal').classList.remove('open');
+        modalCallback = null;
+      }
+
+      function goToHourRateSetting() {
+        switchTab('rates');
+        const el = document.getElementById('rateHour');
+        setTimeout(() => { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); el.select(); }, 80);
+      }
+
+      function pluralDaysRu(n) {
+        const abs = Math.abs(n) % 100;
+        const last = abs % 10;
+        if (abs > 10 && abs < 20) return 'дней';
+        if (last === 1) return 'день';
+        if (last >= 2 && last <= 4) return 'дня';
+        return 'дней';
+      }
+
+      function calcPayoutDate(year, monthIndex, targetDay, shiftWeekend) {
+        const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+        const clampedDay = Math.min(Math.max(1, targetDay), lastDay);
+        const origDate = new Date(year, monthIndex, clampedDay);
+        const origWeekday = origDate.getDay();
+        const actualDate = new Date(origDate.getTime());
+        let shifted = false;
+        if (shiftWeekend) {
+          if (origWeekday === 6) { actualDate.setDate(actualDate.getDate() - 1); shifted = true; }
+          else if (origWeekday === 0) { actualDate.setDate(actualDate.getDate() - 2); shifted = true; }
+        }
+        return {
+          origDate,
+          actualDate,
+          actualISO: toISODate(actualDate),
+          shifted,
+          origShort: `${WEEKDAYS_SHORT_RU[origWeekday]} ${formatShortDate(origDate)}`,
+          actualShort: `${formatShortDate(actualDate)} (${WEEKDAYS_SHORT_RU[actualDate.getDay()]})`,
+          actualShortDay: WEEKDAYS_SHORT_RU[actualDate.getDay()]
+        };
+      }
+
+      function getMonthPayouts(year, monthIndex) {
+        const p = state.settings.payout || DEFAULT_PAYOUT;
+        const advance = calcPayoutDate(year, monthIndex, p.advanceDay, p.shiftWeekend);
+        let salYear = year, salMonth = monthIndex + 1;
+        if (salMonth > 11) { salMonth = 0; salYear += 1; }
+        const salary = calcPayoutDate(salYear, salMonth, p.salaryDay, p.shiftWeekend);
+        return { advance, salary, forMonthName: MONTHS_RU[monthIndex] };
+      }
+
+      function getCountdownInfo(actualDate) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const target = new Date(actualDate.getFullYear(), actualDate.getMonth(), actualDate.getDate());
+        const diffDays = Math.round((target.getTime() - today.getTime()) / 86400000);
+        if (diffDays === 0) return { text: 'Сегодня!', cls: 'today', diffDays };
+        if (diffDays === 1) return { text: 'Завтра', cls: '', diffDays };
+        if (diffDays > 1) return { text: `Через ${diffDays} ${pluralDaysRu(diffDays)}`, cls: '', diffDays };
+        return { text: 'Дата прошла', cls: 'past', diffDays };
+      }
+
+      function getUpcomingPayouts() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const candidates = [];
+        for (let offset = -2; offset <= 2; offset += 1) {
+          const d = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+          const mp = getMonthPayouts(d.getFullYear(), d.getMonth());
+          if (mp.advance.actualDate >= today) candidates.push({ type: 'advance', label: 'Аванс', forMonth: mp.forMonthName, info: mp.advance });
+          if (mp.salary.actualDate >= today) candidates.push({ type: 'salary', label: 'Зарплата', forMonth: mp.forMonthName, info: mp.salary });
+        }
+        candidates.sort((a, b) => a.info.actualDate.getTime() - b.info.actualDate.getTime());
+        return {
+          nearest: candidates[0] || null,
+          nextAdvance: candidates.find(c => c.type === 'advance') || null,
+          nextSalary: candidates.find(c => c.type === 'salary') || null
+        };
+      }
+
+      function renderNextPayoutStrip() {
+        const p = state.settings.payout || DEFAULT_PAYOUT;
+        const up = getUpcomingPayouts();
+        if (!up.nearest) return;
+        const cd = getCountdownInfo(up.nearest.info.actualDate);
+        const shiftTxt = up.nearest.info.shifted ? ` · вместо ${up.nearest.info.origShort}` : '';
+        document.getElementById('nextPayoutMain').textContent = `Ближайшая выплата: ${up.nearest.label} — ${up.nearest.info.actualShort}`;
+        document.getElementById('nextPayoutSub').textContent = `За ${up.nearest.forMonth}${shiftTxt} · аванс ${p.advanceDay}-го, з/п ${p.salaryDay}-го`;
+        const badge = document.getElementById('nextPayoutBadge');
+        badge.textContent = cd.text;
+        badge.className = 'payout-status' + (cd.cls ? ' ' + cd.cls : '');
+      }
+
+      function buildPayoutBoxHtml(kindLabel, forMonthName, info) {
+        const cd = getCountdownInfo(info.actualDate);
+        const noteHtml = info.shifted
+          ? `<div class="payout-shift-note">${info.actualShort} вместо ${info.origShort}</div>`
+          : `<div class="payout-regular-note">За ${forMonthName} · без переноса</div>`;
+        return `
+          <div class="payout-box ${cd.diffDays === 0 ? 'is-today' : ''}">
+            <div class="payout-box-top">
+              <span class="payout-kind">${kindLabel}</span>
+              <span class="payout-status ${cd.cls}">${cd.text}</span>
+            </div>
+            <div class="payout-date-val">${formatDateRu(info.actualISO)} (${info.actualShortDay})</div>
+            ${noteHtml}
+          </div>
+        `;
+      }
+
+      function renderJournalPayouts() {
+        const p = state.settings.payout || DEFAULT_PAYOUT;
+        document.getElementById('payoutRuleBadge').textContent = `${p.advanceDay}-е и ${p.salaryDay}-е` + (p.shiftWeekend ? ' · пт при вых.' : '');
+        const grid = document.getElementById('payoutGrid');
+        const fillBtn = document.getElementById('btnFillAdvDate');
+        if (isAllTime) {
+          document.getElementById('payoutSectionTitle').textContent = 'График ближайших выплат';
+          const up = getUpcomingPayouts();
+          const boxes = [];
+          if (up.nextAdvance) boxes.push(buildPayoutBoxHtml('Аванс', up.nextAdvance.forMonth, up.nextAdvance.info));
+          if (up.nextSalary) boxes.push(buildPayoutBoxHtml('Зарплата', up.nextSalary.forMonth, up.nextSalary.info));
+          grid.innerHTML = boxes.join('');
+          if (up.nextAdvance) {
+            fillBtn.dataset.iso = up.nextAdvance.info.actualISO;
+            fillBtn.textContent = `Дата аванса (${up.nextAdvance.info.actualShort})`;
+          }
+        } else {
+          document.getElementById('payoutSectionTitle').textContent = `График выплат — ${MONTHS_RU[selMonth]} ${selYear}`;
+          const mp = getMonthPayouts(selYear, selMonth);
+          grid.innerHTML =
+            buildPayoutBoxHtml(`Аванс (${p.advanceDay}-е)`, mp.forMonthName, mp.advance) +
+            buildPayoutBoxHtml(`Зарплата (${p.salaryDay}-е)`, mp.forMonthName, mp.salary);
+          fillBtn.dataset.iso = mp.advance.actualISO;
+          fillBtn.textContent = `Дата аванса (${mp.advance.actualShort})`;
+        }
+      }
+
+      function computeShiftDetails(data, rates, taxPercent) {
+        const r = rates || state.settings.rates;
+        const tax = taxPercent !== undefined ? taxPercent : state.settings.taxPercent;
+        const regHours = roundHours(data.regularHours || 0);
+        const hourKop = toKopecks(regHours * r.hour);
+        const dutyBonusKop = data.isDuty ? toKopecks(r.dutyPay) : 0;
+        const mf1Kop = toKopecks((data.mf1 || 0) * r.mf1);
+        const mf2Kop = toKopecks((data.mf2 || 0) * r.mf2);
+        const mf3Kop = toKopecks((data.mf3 || 0) * r.mf3);
+        const mf4Kop = toKopecks((data.mf4 || 0) * r.mf4);
+        const mfTotalKop = mf1Kop + mf2Kop + mf3Kop + mf4Kop;
+        const mfCount = (data.mf1 || 0) + (data.mf2 || 0) + (data.mf3 || 0) + (data.mf4 || 0);
+
+        const extraKop = toKopecks((data.extraPoint || 0) * r.extraPoint);
+        const palletKop = toKopecks((data.pallet || 0) * r.pallet);
+        const tareKop = toKopecks((data.tare || 0) * r.tare);
+
+        const grossKop = hourKop + dutyBonusKop + mfTotalKop + extraKop + palletKop + tareKop;
+        const gross = fromKopecks(grossKop);
+        const taxKop = tax > 0 ? toKopecks(gross * tax / 100) : 0;
+        const net = fromKopecks(grossKop - taxKop);
+
+        const lines = [];
+        if (regHours > 0) {
+          const ratePart = r.hour > 0
+            ? `${formatHoursExact(regHours)} × ${formatMoney(r.hour)}`
+            : `${formatHoursExact(regHours)} × 0 ${state.settings.currency} — <button type="button" class="inline-rate-link" data-go-hour-rate="1">задайте ставку в «Ставках»</button>`;
+          lines.push({ name: `Часы: <strong>${ratePart}</strong>`, sum: fromKopecks(hourKop), cls: '' });
+        }
+        if (data.isDuty) {
+          lines.push({ name: 'Дежурный водитель', sum: fromKopecks(dutyBonusKop), cls: 'amber-val' });
+        }
+        if (mfCount > 0) {
+          const parts = [];
+          if (data.mf1 > 0) parts.push(`МФ1: ${data.mf1}`);
+          if (data.mf2 > 0) parts.push(`МФ2: ${data.mf2}`);
+          if (data.mf3 > 0) parts.push(`МФ3: ${data.mf3}`);
+          if (data.mf4 > 0) parts.push(`МФ4: ${data.mf4}`);
+          lines.push({ name: `Основные МФ (<strong>${mfCount} шт.</strong> — ${parts.join(', ')})`, sum: fromKopecks(mfTotalKop), cls: '' });
+        }
+        if ((data.extraPoint || 0) > 0) {
+          lines.push({ name: `Доп. точки: <strong>${data.extraPoint}</strong> × ${formatMoney(r.extraPoint)}`, sum: fromKopecks(extraKop), cls: '' });
+        }
+        if ((data.pallet || 0) > 0) {
+          lines.push({ name: `Самовыгруз: <strong>${data.pallet} пал.</strong> × ${formatMoney(r.pallet)}`, sum: fromKopecks(palletKop), cls: '' });
+        }
+        if ((data.tare || 0) > 0) {
+          lines.push({ name: `ОТ: <strong>${data.tare}</strong> × ${formatMoney(r.tare)}`, sum: fromKopecks(tareKop), cls: '' });
+        }
+
+        return {
+          regHours,
+          hourPay: fromKopecks(hourKop),
+          dutyBonusPay: fromKopecks(dutyBonusKop),
+          mfCount,
+          mfSum: fromKopecks(mfTotalKop),
+          extraSum: fromKopecks(extraKop),
+          palletSum: fromKopecks(palletKop),
+          tareSum: fromKopecks(tareKop),
+          gross,
+          net,
+          lines
+        };
+      }
+
+      function getActiveFormRates() {
+        if (editingShiftId) {
+          const existing = state.shifts.find(s => s.id === editingShiftId);
+          if (existing && existing.ratesSnapshot) return existing.ratesSnapshot;
+        }
+        return state.settings.rates;
+      }
+
+      function readShiftForm() {
+        const synced = computeHoursFromExactFields();
+        const rawHours = synced !== null ? synced : document.getElementById('shiftHours').value;
+        return {
+          date: document.getElementById('shiftDate').value || getTodayISO(),
+          isDuty: Boolean(document.getElementById('shiftDuty').checked),
+          isSmile: Boolean(document.getElementById('shiftSmileFlag').checked),
+          regularHours: roundHours(clampNum(rawHours, 0, 72, 0)),
+          mf1: Math.floor(clampNum(document.getElementById('shiftMf1').value, 0, 999, 0)),
+          mf2: Math.floor(clampNum(document.getElementById('shiftMf2').value, 0, 999, 0)),
+          mf3: Math.floor(clampNum(document.getElementById('shiftMf3').value, 0, 999, 0)),
+          mf4: Math.floor(clampNum(document.getElementById('shiftMf4').value, 0, 999, 0)),
+          extraPoint: Math.floor(clampNum(document.getElementById('shiftExtraPoint').value, 0, 999, 0)),
+          pallet: Math.floor(clampNum(document.getElementById('shiftPallet').value, 0, 9999, 0)),
+          tare: Math.floor(clampNum(document.getElementById('shiftTare').value, 0, 9999, 0))
+        };
+      }
+
+      function updateDateQuickButtons() {
+        const val = document.getElementById('shiftDate').value;
+        document.getElementById('btnDateToday').classList.toggle('active', val === getTodayISO());
+        document.getElementById('btnDateYesterday').classList.toggle('active', val === getYesterdayISO());
+      }
+
+      function refreshShiftRateLabels() {
+        const r = getActiveFormRates();
+        const c = state.settings.currency;
+        document.getElementById('dutyCardSub').textContent = `+${formatMoney(r.dutyPay)} фиксированная доплата`;
+        document.getElementById('lblRateHour').textContent = `${formatMoney(r.hour)} / ч`;
+        document.getElementById('topZeroHourHintBtn').classList.toggle('visible', r.hour === 0);
+        document.getElementById('lblRateMf1').textContent = formatMoney(r.mf1);
+        document.getElementById('lblRateMf2').textContent = formatMoney(r.mf2);
+        document.getElementById('lblRateMf3').textContent = formatMoney(r.mf3);
+        document.getElementById('lblRateMf4').textContent = formatMoney(r.mf4);
+        document.getElementById('lblRateExtra').textContent = formatMoney(r.extraPoint);
+        document.getElementById('lblRateTare').textContent = formatMoney(r.tare);
+        document.getElementById('lblRatePallet').textContent = `${formatMoney(r.pallet)} / пал`;
+        document.querySelectorAll('.cur-lbl').forEach(el => { el.textContent = c; });
+      }
+
+      function updateStickyBarVisibility() {
+        const bar = document.getElementById('stickyTotalBar');
+        const summaryCard = document.getElementById('shiftSummaryCard');
+        if (activeTab !== 'shift') { bar.classList.remove('visible'); return; }
+        const rect = summaryCard.getBoundingClientRect();
+        const isOnScreen = rect.top < window.innerHeight - 80;
+        const d = readShiftForm();
+        const hasAny = d.isDuty || d.isSmile || d.regularHours > 0 || d.mf1 > 0 || d.mf2 > 0 || d.mf3 > 0 || d.mf4 > 0 || d.extraPoint > 0 || d.pallet > 0 || d.tare > 0;
+        bar.classList.toggle('visible', hasAny && !isOnScreen);
+      }
+
+      function syncExactInputsFromHours() {
+        const hVal = roundHours(clampNum(document.getElementById('shiftHours').value, 0, 72, 0));
+        const totalMins = Math.round(hVal * 60);
+        const hh = Math.floor(totalMins / 60);
+        const mm = totalMins % 60;
+        const hEl = document.getElementById('shiftExactHours');
+        const mEl = document.getElementById('shiftExactMinutes');
+        if (hEl && document.activeElement !== hEl) hEl.value = hh;
+        if (mEl && document.activeElement !== mEl) mEl.value = mm;
+        const lbl = document.getElementById('exactTimeLabel');
+        if (lbl) lbl.textContent = `${hh} ч ${String(mm).padStart(2, '0')} мин`;
+      }
+
+      function computeHoursFromExactFields() {
+        const hEl = document.getElementById('shiftExactHours');
+        const mEl = document.getElementById('shiftExactMinutes');
+        if (!hEl || !mEl) return null;
+        const hh = Math.floor(clampNum(hEl.value, 0, 72, 0));
+        const mm = Math.floor(clampNum(mEl.value, 0, 59, 0));
+        const totalHours = roundHours(hh + (mm / 60));
+        document.getElementById('shiftHours').value = totalHours;
+        const lbl = document.getElementById('exactTimeLabel');
+        if (lbl) lbl.textContent = `${hh} ч ${String(mm).padStart(2, '0')} мин`;
+        return totalHours;
+      }
+
+      function syncHoursFromExactInputs() {
+        computeHoursFromExactFields();
+        refreshShiftSummary();
+      }
+
+      function refreshShiftSummary() {
+        syncExactInputsFromHours();
+        saveDraft();
+        const data = readShiftForm();
+        const calc = computeShiftDetails(data, getActiveFormRates(), state.settings.taxPercent);
+
+        document.getElementById('dutyCard').classList.toggle('duty-active', data.isDuty);
+        document.getElementById('smileToggleCard').classList.toggle('smile-active', data.isSmile);
+        document.getElementById('smileToggleSub').textContent = data.isSmile
+          ? 'Включено: факт «Улыбка радуги» отмечен'
+          : 'Отметить факт «Улыбка радуги» в смене';
+
+        document.getElementById('boxMf1').classList.toggle('has-value', data.mf1 > 0);
+        document.getElementById('boxMf2').classList.toggle('has-value', data.mf2 > 0);
+        document.getElementById('boxMf3').classList.toggle('has-value', data.mf3 > 0);
+        document.getElementById('boxMf4').classList.toggle('has-value', data.mf4 > 0);
+
+        document.getElementById('mfTotalBadge').textContent = `МФ: ${calc.mfCount} шт.`;
+        document.getElementById('summaryHoursBadge').textContent = formatHoursExact(calc.regHours);
+
+        const list = document.getElementById('shiftBreakdownList');
+        if (calc.lines.length === 0) {
+          list.innerHTML = '<li style="text-align:center; color:var(--text-muted); font-size:0.88rem; padding:6px 0;">Выберите точки, часы или переключатели для расчёта</li>';
+        } else {
+          list.innerHTML = calc.lines.map(item => {
+            const prefix = item.cls === 'amber-val' && item.sum > 0 ? '+' : '';
+            return `<li class="breakdown-row"><span class="breakdown-name">${item.name}</span><span class="breakdown-val ${item.cls}">${prefix}${formatMoney(item.sum)}</span></li>`;
+          }).join('');
+        }
+
+        document.getElementById('shiftGrossVal').textContent = formatMoney(calc.gross);
+        const tax = state.settings.taxPercent || 0;
+        const netLine = document.getElementById('shiftNetLine');
+        if (tax > 0) {
+          netLine.style.display = 'flex';
+          document.getElementById('shiftNetLbl').textContent = `На руки (−${formatNumber(tax)}%):`;
+          document.getElementById('shiftNetVal').textContent = formatMoney(calc.net);
+        } else {
+          netLine.style.display = 'none';
+        }
+
+        document.getElementById('stickyTotalSub').textContent = `Итого за смену • ${formatHoursExact(calc.regHours)}`;
+        document.getElementById('stickyTotalVal').textContent = formatMoney(calc.gross);
+        const stickyBtn = document.getElementById('stickySaveBtn');
+        stickyBtn.textContent = editingShiftId ? 'Сохранить изменения' : 'Сохранить';
+        stickyBtn.className = editingShiftId ? 'btn btn-amber btn-sm' : 'btn btn-primary btn-sm';
+        updateStickyBarVisibility();
+      }
+
+      function fillShiftForm(data, asEditId) {
+        editingShiftId = asEditId || null;
+        document.getElementById('shiftDate').value = data.date || getTodayISO();
+        document.getElementById('shiftDuty').checked = Boolean(data.isDuty);
+        document.getElementById('shiftSmileFlag').checked = Boolean(data.isSmile);
+        const initHours = roundHours(clampNum(data.regularHours ?? data.hours ?? 0, 0, 72, 0));
+        document.getElementById('shiftHours').value = initHours;
+        const totalInitMins = Math.round(initHours * 60);
+        const initH = Math.floor(totalInitMins / 60);
+        const initM = totalInitMins % 60;
+        const hInp = document.getElementById('shiftExactHours');
+        const mInp = document.getElementById('shiftExactMinutes');
+        if (hInp) hInp.value = initH;
+        if (mInp) mInp.value = initM;
+        document.getElementById('shiftMf1').value = data.mf1 ?? 0;
+        document.getElementById('shiftMf2').value = data.mf2 ?? 0;
+        document.getElementById('shiftMf3').value = data.mf3 ?? 0;
+        document.getElementById('shiftMf4').value = data.mf4 ?? 0;
+        document.getElementById('shiftExtraPoint').value = data.extraPoint ?? 0;
+        document.getElementById('shiftPallet').value = data.pallet ?? 0;
+        document.getElementById('shiftTare').value = data.tare ?? 0;
+
+        const banner = document.getElementById('editBanner');
+        const saveBtn = document.getElementById('saveShiftBtn');
+        if (editingShiftId) {
+          banner.classList.add('visible');
+          document.getElementById('editBannerText').textContent = `Редактирование смены от ${formatDateRu(data.date)}`;
+          saveBtn.className = 'btn btn-amber';
+          document.getElementById('saveShiftBtnText').textContent = 'Сохранить изменения';
+          document.getElementById('resetShiftBtn').textContent = 'Отмена';
+        } else {
+          banner.classList.remove('visible');
+          saveBtn.className = 'btn btn-primary';
+          document.getElementById('saveShiftBtnText').textContent = 'Сохранить смену';
+          document.getElementById('resetShiftBtn').textContent = 'Сбросить';
+        }
+        updateDateQuickButtons();
+        refreshShiftRateLabels();
+        refreshShiftSummary();
+      }
+
+      function resetShiftForm() {
+        clearDraft();
+        fillShiftForm({ date: getTodayISO() }, null);
+      }
+
+      function saveShiftFromForm() {
+        const data = readShiftForm();
+        const isEmpty = !data.isDuty && !data.isSmile && data.regularHours === 0 &&
+          data.mf1 === 0 && data.mf2 === 0 && data.mf3 === 0 && data.mf4 === 0 &&
+          data.extraPoint === 0 && data.pallet === 0 && data.tare === 0;
+        if (isEmpty) { showToast('Заполните хотя бы один пункт смены', 'warning'); return; }
+
+        const snap = Object.assign({}, getActiveFormRates());
+        const calc = computeShiftDetails(data, snap, state.settings.taxPercent);
+
+        if (editingShiftId) {
+          const idx = state.shifts.findIndex(s => s.id === editingShiftId);
+          if (idx !== -1) {
+            state.shifts[idx] = Object.assign({}, state.shifts[idx], data, { ratesSnapshot: snap, grossTotal: calc.gross });
+            saveState();
+            tgHaptic('success');
+            showToast(`Изменения сохранены: ${formatMoney(calc.gross)}`, 'success');
+          }
+        } else {
+          state.shifts.push(Object.assign({
+            id: 'sh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            createdAt: Date.now()
+          }, data, { ratesSnapshot: snap, grossTotal: calc.gross }));
+          const d = parseISODate(data.date);
+          selYear = d.getFullYear();
+          selMonth = d.getMonth();
+          selWeekStart = getMondayOfDate(d);
+          if (periodMode === 'all') periodMode = 'month';
+          saveState();
+          tgHaptic('success');
+          showToast(`Смена сохранена: ${formatMoney(calc.gross)}`, 'success');
+        }
+        resetShiftForm();
+        renderJournal();
+      }
+
+      let selectedLunchBreakMin = 0;
+
+      function calcTimeHelperHours() {
+        const sVal = document.getElementById('timeStart').value;
+        const eVal = document.getElementById('timeEnd').value;
+        if (!sVal || !eVal) return 0;
+        const [sh, sm] = sVal.split(':').map(Number);
+        const [eh, em] = eVal.split(':').map(Number);
+        let startM = sh * 60 + sm;
+        let endM = eh * 60 + em;
+        if (endM <= startM) endM += 24 * 60;
+        const netMins = Math.max(0, (endM - startM) - (selectedLunchBreakMin || 0));
+        return roundHours(netMins / 60);
+      }
+
+      function updateTimeHelperPreview() {
+        const hrs = calcTimeHelperHours();
+        document.getElementById('timeHelperResult').innerHTML = `Получается: <strong>${formatHoursExact(hrs)}</strong>`;
+      }
+
+      function getPeriodShifts() {
+        let list;
+        if (periodMode === 'all') list = state.shifts.slice();
+        else if (periodMode === 'week') {
+          const wb = getWeekBounds(selWeekStart);
+          list = state.shifts.filter(s => s.date >= wb.startISO && s.date <= wb.endISO);
+        } else {
+          const prefix = getMonthPrefix(selYear, selMonth);
+          list = state.shifts.filter(s => String(s.date).startsWith(prefix));
+        }
+        list.sort((a, b) => (a.date !== b.date ? b.date.localeCompare(a.date) : (b.createdAt || 0) - (a.createdAt || 0)));
+        return list;
+      }
+
+      function getPeriodAdvances() {
+        let list;
+        if (periodMode === 'all') list = state.advances.slice();
+        else if (periodMode === 'week') {
+          const wb = getWeekBounds(selWeekStart);
+          list = state.advances.filter(a => a.date >= wb.startISO && a.date <= wb.endISO);
+        } else {
+          const prefix = getMonthPrefix(selYear, selMonth);
+          list = state.advances.filter(a => String(a.date).startsWith(prefix));
+        }
+        list.sort((a, b) => b.date.localeCompare(a.date));
+        return list;
+      }
+
+      function applyJournalCollapse() {
+        document.querySelectorAll('#tab-journal .card[id]').forEach(card => {
+          card.classList.toggle('is-collapsed', Boolean(collapsedCards[card.id]));
+        });
+      }
+
+      function renderJournal() {
+        isAllTime = (periodMode === 'all');
+        document.getElementById('monthModeBtn').classList.toggle('active', periodMode === 'month');
+        document.getElementById('weekModeBtn').classList.toggle('active', periodMode === 'week');
+        document.getElementById('allTimeBtn').classList.toggle('active', periodMode === 'all');
+
+        const monthTitle = `${MONTHS_RU[selMonth]} ${selYear}`;
+        document.getElementById('periodTitle').textContent =
+          periodMode === 'all' ? 'Всё время' : (periodMode === 'week' ? formatWeekRangeTitle(selWeekStart) : monthTitle);
+        document.getElementById('recalcMonthBtn').textContent = `Пересчитать ${monthTitle}`;
+
+        renderJournalPayouts();
+        renderNextPayoutStrip();
+
+        if (!document.getElementById('advDate').value) document.getElementById('advDate').value = getTodayISO();
+
+        const shifts = getPeriodShifts();
+        const advances = getPeriodAdvances();
+        const tax = state.settings.taxPercent || 0;
+
+        let grossKop = 0, hoursSum = 0, dutyCnt = 0, smileCnt = 0;
+        let hourKop = 0, dutyKop = 0, mf1 = 0, mf2 = 0, mf3 = 0, mf4 = 0, mfKop = 0;
+        let extraCnt = 0, extraKop = 0, palletCnt = 0, palletKop = 0, tareCnt = 0, tareKop = 0;
+
+        shifts.forEach(s => {
+          const det = computeShiftDetails(s, s.ratesSnapshot || state.settings.rates, tax);
+          grossKop += toKopecks(det.gross);
+          hoursSum += det.regHours;
+          hourKop += toKopecks(det.hourPay);
+          if (s.isDuty) { dutyCnt += 1; dutyKop += toKopecks(det.dutyBonusPay); }
+          if (s.isSmile) smileCnt += 1;
+          mf1 += s.mf1 || 0; mf2 += s.mf2 || 0; mf3 += s.mf3 || 0; mf4 += s.mf4 || 0;
+          mfKop += toKopecks(det.mfSum);
+          extraCnt += s.extraPoint || 0; extraKop += toKopecks(det.extraSum);
+          palletCnt += s.pallet || 0; palletKop += toKopecks(det.palletSum);
+          tareCnt += s.tare || 0; tareKop += toKopecks(det.tareSum);
+        });
+
+        const grossTotal = fromKopecks(grossKop);
+        const taxKop = tax > 0 ? toKopecks(grossTotal * tax / 100) : 0;
+        const netTotal = fromKopecks(grossKop - taxKop);
+
+        const advKop = advances.reduce((acc, a) => acc + toKopecks(a.amount), 0);
+        const advSum = fromKopecks(advKop);
+
+        // Суммы авансов отображаются для фиксации факта, но НЕ учитываются в пунктах выплаты
+        document.getElementById('jHeadEarnedBadge').textContent = formatMoney(grossTotal);
+        document.getElementById('jHeadAdvBadge').textContent = `Аванс был: ${formatMoney(advSum)}`;
+        document.getElementById('jTaxBadge').textContent = tax > 0 ? `Налог ${formatNumber(tax)}%` : 'Без налога';
+        document.getElementById('jGrossTotal').textContent = formatMoney(grossTotal);
+        document.getElementById('jNetTotal').textContent = formatMoney(netTotal);
+        document.getElementById('jAdvSumCard').textContent = formatMoney(advSum);
+        const remEl = document.getElementById('jRemainder');
+        remEl.textContent = formatMoney(netTotal);
+        remEl.classList.toggle('neg', netTotal < 0);
+
+        document.getElementById('jShiftCount').textContent = String(shifts.length);
+        document.getElementById('jDutyMeta').textContent = `Дежурств: ${dutyCnt}`;
+        document.getElementById('jTotalHours').textContent = formatHoursExact(hoursSum);
+        document.getElementById('jHoursMeta').textContent = `Обычные: ${formatHoursExact(hoursSum)}`;
+
+        document.getElementById('advSectionTitle').textContent = isAllTime ? 'Авансы за всё время' : `Авансы — ${MONTHS_RU[selMonth]}`;
+        document.getElementById('advTotalBadge').textContent = formatMoney(advSum);
+
+        const advListEl = document.getElementById('advanceList');
+        advListEl.innerHTML = advances.length === 0
+          ? '<div style="font-size:0.83rem; color:var(--text-muted);">Внесённых авансов за период нет</div>'
+          : advances.map(a => {
+              const isMarked = Boolean(a.marked);
+              return `
+                <div class="advance-item">
+                  <div>
+                    <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; margin-right:6px;">
+                      <input type="checkbox" data-mark-adv="${escapeHTML(a.id)}" ${isMarked ? 'checked' : ''}>
+                      <span>Был</span>
+                    </label>
+                    <strong>${formatDateRu(a.date)}</strong>${a.note ? ` — ${escapeHTML(a.note)}` : ''}
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <strong style="color:var(--amber);">${formatMoney(a.amount)}</strong>
+                    <button type="button" class="btn btn-danger-soft btn-sm" style="min-height:30px; padding:2px 8px;" data-del-adv="${escapeHTML(a.id)}">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        document.getElementById('jSmileCount').textContent = `${smileCnt} смен`;
+
+        const mfTotal = mf1 + mf2 + mf3 + mf4;
+        const workRows = [
+          { title: `Часы работы — ${formatHoursExact(hoursSum)}`, sub: 'Обычные часы', sum: fromKopecks(hourKop) },
+          { title: `Дежурный водитель — ${dutyCnt} смен`, sub: 'Фикс. доплата', sum: fromKopecks(dutyKop) },
+          { title: `Основные точки МФ 1–4 — ${mfTotal} шт.`, sub: `МФ1: ${mf1} · МФ2: ${mf2} · МФ3: ${mf3} · МФ4: ${mf4}`, sum: fromKopecks(mfKop) },
+          { title: `Дополнительные точки — ${extraCnt} шт.`, sub: 'Доп. пункты', sum: fromKopecks(extraKop) },
+          { title: `Самовыгруз — ${palletCnt} пал.`, sub: 'Палеты', sum: fromKopecks(palletKop) },
+          { title: `Оборотная тара (ОТ) — ${tareCnt} шт.`, sub: 'Заборы ОТ', sum: fromKopecks(tareKop) }
+        ];
+        const chartBox = document.getElementById('jWorkChartBox');
+        if (chartBox) {
+          const chartItems = workRows.filter(w => w.sum > 0);
+          const maxSum = chartItems.reduce((m, x) => Math.max(m, x.sum), 0);
+          if (chartItems.length === 0 || maxSum <= 0) {
+            chartBox.innerHTML = '';
+          } else {
+            const colors = ['var(--blue)', 'var(--amber)', 'var(--green)', '#a855f7', '#06b6d4', '#f43f5e'];
+            chartBox.innerHTML = chartItems.map((item, idx) => {
+              const pct = Math.max(4, Math.round((item.sum / maxSum) * 100));
+              const shortLbl = item.title.split('—')[0].trim();
+              const color = colors[idx % colors.length];
+              return `
+                <div style="margin-bottom:7px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:3px;">
+                    <span style="color:var(--text-sec); font-weight:700;">${shortLbl}</span>
+                    <strong style="color:var(--text-main);">${formatMoney(item.sum)}</strong>
+                  </div>
+                  <div style="height:8px; width:100%; background:var(--bg-input); border-radius:999px; overflow:hidden; border:1px solid var(--border);">
+                    <div style="height:100%; width:${pct}%; background:${color}; border-radius:999px; transition:width 0.3s ease;"></div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
+        document.getElementById('jWorkSummaryList').innerHTML = workRows.map(w => `
+          <div class="work-row">
+            <div><div class="work-row-title">${w.title}</div><div class="work-row-sub">${w.sub}</div></div>
+            <div class="work-row-sum">${formatMoney(w.sum)}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('jListTitle').textContent = `Сохранённые смены (${shifts.length})`;
+        const listWrap = document.getElementById('shiftListContainer');
+        if (shifts.length === 0) {
+          listWrap.innerHTML = '<div class="empty-box"><strong>За выбранный период смен нет</strong><p style="margin:6px 0 0; font-size:0.86rem;">Добавьте смену на вкладке «Смена» или импортируйте JSON-бэкап.</p></div>';
+          applyJournalCollapse();
+          return;
+        }
+
+        listWrap.innerHTML = shifts.map(s => {
+          const det = computeShiftDetails(s, s.ratesSnapshot || state.settings.rates, tax);
+          const tags = [];
+          if (s.isDuty) tags.push('<span class="tag tag-duty">⚡ Дежурный</span>');
+          if (s.isSmile) tags.push('<span class="tag tag-smile">🌈 Улыбка радуги</span>');
+          if (det.regHours > 0) tags.push(`<span class="tag tag-hours">${formatNumber(det.regHours)} ч</span>`);
+          if (s.mf1 > 0) tags.push(`<span class="tag">МФ1: ${s.mf1}</span>`);
+          if (s.mf2 > 0) tags.push(`<span class="tag">МФ2: ${s.mf2}</span>`);
+          if (s.mf3 > 0) tags.push(`<span class="tag">МФ3: ${s.mf3}</span>`);
+          if (s.mf4 > 0) tags.push(`<span class="tag">МФ4: ${s.mf4}</span>`);
+          if (s.extraPoint > 0) tags.push(`<span class="tag">Доп: ${s.extraPoint}</span>`);
+          if (s.pallet > 0) tags.push(`<span class="tag">Самовыгруз: ${s.pallet} пал.</span>`);
+          if (s.tare > 0) tags.push(`<span class="tag">ОТ: ${s.tare}</span>`);
+
+          return `
+            <article class="shift-item">
+              <div class="shift-item-top">
+                <div>
+                  <div class="shift-item-date">${formatDateRu(s.date)}</div>
+                  <div class="shift-item-day">${getWeekdayRu(s.date)}</div>
+                </div>
+                <div>
+                  <div class="shift-item-gross">${formatMoney(det.gross)}</div>
+                  ${tax > 0 ? `<div class="shift-item-net">На руки: ${formatMoney(det.net)}</div>` : ''}
+                </div>
+              </div>
+              <div class="tags-wrap">${tags.join('')}</div>
+              <div class="shift-actions">
+                <button type="button" class="btn btn-sec btn-sm" data-act="repeat" data-id="${escapeHTML(s.id)}">Повторить</button>
+                <button type="button" class="btn btn-sec btn-sm" data-act="edit" data-id="${escapeHTML(s.id)}">Изменить</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-act="delete" data-id="${escapeHTML(s.id)}">Удалить</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        applyJournalCollapse();
+      }
+
+      function addAdvanceFromForm() {
+        const dateVal = document.getElementById('advDate').value || getTodayISO();
+        const amount = round2(clampNum(document.getElementById('advAmount').value, 0, 1e8, 0));
+        const note = document.getElementById('advNote').value.trim().slice(0, 80);
+        if (amount <= 0) { showToast('Введите сумму аванса больше 0', 'warning'); return; }
+        state.advances.push({
+          id: 'adv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          date: dateVal,
+          amount,
+          note,
+          marked: true
+        });
+        document.getElementById('advAmount').value = '';
+        document.getElementById('advNote').value = '';
+        saveState();
+        renderJournal();
+        showToast(`Аванс внесён: ${formatMoney(amount)} (в выплатах не учитывается)`, 'success');
+      }
+
+      function deleteAdvance(id) {
+        const adv = state.advances.find(a => a.id === id);
+        if (!adv) return;
+        openModal({
+          title: 'Удалить аванс?',
+          text: `Удалить аванс от ${formatDateRu(adv.date)} на ${formatMoney(adv.amount)}?`,
+          confirmText: 'Удалить',
+          danger: true,
+          onConfirm: () => {
+            state.advances = state.advances.filter(a => a.id !== id);
+            saveState();
+            renderJournal();
+            showToast('Аванс удалён', 'info');
+          }
+        });
+      }
+
+      function exportToCSV() {
+        const shifts = getPeriodShifts();
+        if (shifts.length === 0) { showToast('Нет смен для экспорта', 'warning'); return; }
+        const tax = state.settings.taxPercent || 0;
+        const cNum = n => String(round2(n || 0)).replace('.', ',');
+        const headers = ['Дата', 'Часы', 'Дежурный', 'Улыбка радуги', 'МФ 1', 'МФ 2', 'МФ 3', 'МФ 4', 'Доп. точки', 'Самовыгруз', 'ОТ', 'Начислено', 'На руки'];
+        const rows = [headers.join(';')];
+        shifts.slice().reverse().forEach(s => {
+          const det = computeShiftDetails(s, s.ratesSnapshot || state.settings.rates, tax);
+          rows.push([
+            formatDateRu(s.date), formatHoursExact(det.regHours), s.isDuty ? 'Да' : 'Нет', s.isSmile ? 'Да' : 'Нет',
+            s.mf1 || 0, s.mf2 || 0, s.mf3 || 0, s.mf4 || 0, s.extraPoint || 0, s.pallet || 0, s.tare || 0,
+            cNum(det.gross), cNum(det.net)
+          ].join(';'));
+        });
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `zarplata-${getMonthPrefix(selYear, selMonth)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+        showToast('CSV выгружен', 'success');
+      }
+
+      function updateDutyRatePreview() {
+        const dPay = round2(clampNum(document.getElementById('rateDutyPay').value, 0, 1e6, 0));
+        const activeCur = document.querySelector('.cur-btn.active');
+        const cur = activeCur ? activeCur.dataset.cur : state.settings.currency;
+        document.getElementById('dutyRatePreviewBox').innerHTML = `⚡ Фиксированная доплата за дежурную смену: <strong>+${formatMoney(dPay, cur)}</strong>.`;
+      }
+
+      function populateRatesForm() {
+        const r = state.settings.rates;
+        const p = state.settings.payout || DEFAULT_PAYOUT;
+        document.getElementById('rateHour').value = r.hour;
+        document.getElementById('rateMf1').value = r.mf1;
+        document.getElementById('rateMf2').value = r.mf2;
+        document.getElementById('rateMf3').value = r.mf3;
+        document.getElementById('rateMf4').value = r.mf4;
+        document.getElementById('rateExtraPoint').value = r.extraPoint;
+        document.getElementById('rateDutyPay').value = r.dutyPay;
+        document.getElementById('ratePallet').value = r.pallet;
+        document.getElementById('rateTare').value = r.tare;
+        document.getElementById('taxPercentInput').value = state.settings.taxPercent;
+        document.getElementById('payAdvanceDay').value = p.advanceDay;
+        document.getElementById('paySalaryDay').value = p.salaryDay;
+        document.getElementById('payShiftWeekend').checked = Boolean(p.shiftWeekend);
+        updateTaxChips();
+        updateCurrencyBtns();
+        updateDutyRatePreview();
+      }
+
+      function updateTaxChips() {
+        const v = Number(document.getElementById('taxPercentInput').value);
+        document.querySelectorAll('.tax-chip').forEach(b => b.classList.toggle('active', Number(b.dataset.tax) === v));
+      }
+
+      function updateCurrencyBtns() {
+        document.querySelectorAll('.cur-btn').forEach(b => b.classList.toggle('active', b.dataset.cur === state.settings.currency));
+      }
+
+      function saveRatesFromForm(notify) {
+        const activeCur = document.querySelector('.cur-btn.active');
+        state.settings = {
+          currency: activeCur ? activeCur.dataset.cur : state.settings.currency,
+          taxPercent: round2(clampNum(document.getElementById('taxPercentInput').value, 0, 99, 0)),
+          rates: sanitizeRates({
+            hour: document.getElementById('rateHour').value,
+            mf1: document.getElementById('rateMf1').value,
+            mf2: document.getElementById('rateMf2').value,
+            mf3: document.getElementById('rateMf3').value,
+            mf4: document.getElementById('rateMf4').value,
+            extraPoint: document.getElementById('rateExtraPoint').value,
+            dutyPay: document.getElementById('rateDutyPay').value,
+            pallet: document.getElementById('ratePallet').value,
+            tare: document.getElementById('rateTare').value
+          }),
+          payout: sanitizePayout({
+            advanceDay: document.getElementById('payAdvanceDay').value,
+            salaryDay: document.getElementById('paySalaryDay').value,
+            shiftWeekend: document.getElementById('payShiftWeekend').checked
+          })
+        };
+        saveState();
+        updateDutyRatePreview();
+        refreshShiftRateLabels();
+        refreshShiftSummary();
+        renderJournal();
+        if (notify) showToast('Ставки сохранены', 'success');
+      }
+
+      function recalculateShifts(scope) {
+        saveRatesFromForm(false);
+        const prefix = getMonthPrefix(selYear, selMonth);
+        const targets = scope === 'all' ? state.shifts : state.shifts.filter(s => String(s.date).startsWith(prefix));
+        if (targets.length === 0) { showToast('Нет смен для пересчёта', 'warning'); return; }
+        openModal({
+          title: 'Пересчитать смены?',
+          text: `Будет пересчитано смен: ${targets.length} шт.`,
+          confirmText: 'Пересчитать',
+          onConfirm: () => {
+            const curRates = Object.assign({}, state.settings.rates);
+            targets.forEach(s => {
+              s.ratesSnapshot = Object.assign({}, curRates);
+              s.grossTotal = computeShiftDetails(s, curRates, state.settings.taxPercent).gross;
+            });
+            saveState();
+            renderJournal();
+            showToast(`Пересчитано: ${targets.length}`, 'success');
+          }
+        });
+      }
+
+      function resetDefaultRatesConfirm() {
+        openModal({
+          title: 'Сбросить настройки к заводским?',
+          text: 'Вернуть ставки и график выплат к значениям по умолчанию?',
+          confirmText: 'Сбросить',
+          danger: true,
+          onConfirm: () => {
+            state.settings.rates = Object.assign({}, DEFAULT_RATES);
+            state.settings.payout = Object.assign({}, DEFAULT_PAYOUT);
+            state.settings.taxPercent = 0;
+            state.settings.currency = '₽';
+            saveState();
+            populateRatesForm();
+            refreshShiftRateLabels();
+            refreshShiftSummary();
+            renderJournal();
+            showToast('Настройки сброшены', 'info');
+          }
+        });
+      }
+
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify({ app: 'driver_salary_clean', version: 1, data: state }, null, 2)], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `driver-salary-backup-${getTodayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+        showToast('JSON сохранён', 'success');
+      }
+
+      function importJSONFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(String(e.target.result || ''));
+            const candidate = parsed.data && parsed.data.settings ? parsed.data : parsed;
+            if (!candidate || !candidate.settings || !Array.isArray(candidate.shifts)) {
+              showToast('Неверный формат JSON', 'error');
+              return;
+            }
+            const nextState = normalizeState(candidate);
+            state = nextState;
+            saveState();
+            applyTheme(state.theme);
+            populateRatesForm();
+            resetShiftForm();
+            renderJournal();
+            showToast(`Загружено смен: ${state.shifts.length}`, 'success');
+          } catch (err) {
+            showToast('Ошибка чтения JSON', 'error');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === `tab-${tab}`));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'journal') renderJournal();
+        if (tab === 'rates') populateRatesForm();
+        if (tab === 'shift') { refreshShiftRateLabels(); refreshShiftSummary(); }
+        updateStickyBarVisibility();
+      }
+
+      const systemThemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function getEffectiveTheme(mode) {
+        if (mode === 'light' || mode === 'dark') return mode;
+        return (systemThemeQuery && systemThemeQuery.matches) ? 'dark' : 'light';
+      }
+
+      function applyTheme(mode) {
+        const currentMode = ['auto', 'light', 'dark'].includes(mode) ? mode : 'auto';
+        const eff = getEffectiveTheme(currentMode);
+        document.documentElement.setAttribute('data-theme', eff);
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', eff === 'dark' ? '#0b1118' : '#f1f5f9');
+        document.getElementById('iconAuto').style.display = currentMode === 'auto' ? 'block' : 'none';
+        document.getElementById('iconSun').style.display = currentMode === 'light' ? 'block' : 'none';
+        document.getElementById('iconMoon').style.display = currentMode === 'dark' ? 'block' : 'none';
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+          const order = ['auto', 'light', 'dark'];
+          state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+          applyTheme(state.theme);
+          saveState();
+        });
+
+        document.addEventListener('click', (e) => {
+          const rateLink = e.target.closest('[data-go-hour-rate]');
+          if (rateLink) { e.preventDefault(); e.stopPropagation(); goToHourRateSetting(); return; }
+
+          if (e.target.closest('#btnFillAdvDate') || e.target.closest('#exportCsvBtn')) return;
+          const head = e.target.closest('#tab-journal .collapsible-head[data-collapse]');
+          if (head) {
+            const cardId = head.getAttribute('data-collapse');
+            const cardEl = cardId ? document.getElementById(cardId) : head.closest('.card');
+            if (cardEl) {
+              const collapsed = !cardEl.classList.contains('is-collapsed');
+              cardEl.classList.toggle('is-collapsed', collapsed);
+              if (cardId) { collapsedCards[cardId] = collapsed; saveCollapsed(); }
+            }
+          }
+        });
+
+        document.getElementById('shiftDate').addEventListener('change', () => { updateDateQuickButtons(); saveDraft(); });
+        document.getElementById('btnDateToday').addEventListener('click', () => { document.getElementById('shiftDate').value = getTodayISO(); updateDateQuickButtons(); saveDraft(); });
+        document.getElementById('btnDateYesterday').addEventListener('click', () => { document.getElementById('shiftDate').value = getYesterdayISO(); updateDateQuickButtons(); saveDraft(); });
+        document.getElementById('topZeroHourHintBtn').addEventListener('click', goToHourRateSetting);
+        document.getElementById('nextPayoutStrip').addEventListener('click', () => { switchTab('journal'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        document.getElementById('btnFillAdvDate').addEventListener('click', (e) => {
+          const iso = e.currentTarget.dataset.iso;
+          if (!iso) return;
+          document.getElementById('advDate').value = iso;
+          document.getElementById('advAmount').focus();
+          showToast(`Подставлена дата аванса: ${formatDateRu(iso)}`, 'info');
+        });
+
+        document.getElementById('shiftDuty').addEventListener('change', refreshShiftSummary);
+        document.getElementById('shiftSmileFlag').addEventListener('change', refreshShiftSummary);
+
+        document.querySelectorAll('.step-btn[data-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.target);
+            const cur = clampNum(input.value, 0, 1e5, 0);
+            input.value = Math.max(0, round2(cur + Number(btn.dataset.step)));
+            refreshShiftSummary();
+          });
+        });
+
+        document.querySelectorAll('.quick-add-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.target);
+            input.value = Math.floor(clampNum(input.value, 0, 9999, 0)) + Number(btn.dataset.add);
+            refreshShiftSummary();
+          });
+        });
+        document.getElementById('resetPalletBtn').addEventListener('click', () => { document.getElementById('shiftPallet').value = '0'; refreshShiftSummary(); });
+
+        ['shiftHours', 'shiftMf1', 'shiftMf2', 'shiftMf3', 'shiftMf4', 'shiftExtraPoint', 'shiftPallet', 'shiftTare'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', () => { refreshShiftSummary(); saveDraft(); });
+          el.addEventListener('focus', () => { if (el.value === '0') el.select(); });
+          el.addEventListener('blur', () => { if (el.value === '' || Number(el.value) < 0) { el.value = '0'; refreshShiftSummary(); } });
+        });
+
+        ['shiftExactHours', 'shiftExactMinutes'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', syncHoursFromExactInputs);
+          el.addEventListener('focus', () => { if (el.value === '0') el.select(); });
+          el.addEventListener('blur', () => {
+            if (el.value === '' || Number(el.value) < 0) el.value = '0';
+            if (id === 'shiftExactMinutes' && Number(el.value) > 59) el.value = '59';
+            syncHoursFromExactInputs();
+          });
+        });
+
+        const thBtn = document.getElementById('timeHelperBtn');
+        const thBody = document.getElementById('timeHelperBody');
+        thBtn.addEventListener('click', () => {
+          const open = thBtn.getAttribute('aria-expanded') === 'true';
+          thBtn.setAttribute('aria-expanded', String(!open));
+          thBody.classList.toggle('open', !open);
+          if (!open) updateTimeHelperPreview();
+        });
+        ['timeStart', 'timeEnd'].forEach(id => document.getElementById(id).addEventListener('input', updateTimeHelperPreview));
+        document.querySelectorAll('.lunch-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.lunch-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedLunchBreakMin = Number(btn.dataset.break || 0);
+            updateTimeHelperPreview();
+          });
+        });
+        document.getElementById('applyTimeBtn').addEventListener('click', () => {
+          document.getElementById('shiftHours').value = calcTimeHelperHours();
+          refreshShiftSummary();
+        });
+
+        document.getElementById('saveShiftBtn').addEventListener('click', saveShiftFromForm);
+        document.getElementById('stickySaveBtn').addEventListener('click', saveShiftFromForm);
+        document.getElementById('stickyTotalJump').addEventListener('click', () => document.getElementById('shiftSummaryCard').scrollIntoView({ behavior: 'smooth', block: 'center' }));
+        document.getElementById('resetShiftBtn').addEventListener('click', resetShiftForm);
+        document.getElementById('cancelEditBtn').addEventListener('click', resetShiftForm);
+
+        window.addEventListener('scroll', updateStickyBarVisibility, { passive: true });
+        window.addEventListener('resize', updateStickyBarVisibility, { passive: true });
+
+        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+          if (periodMode === 'all') periodMode = 'month';
+          if (periodMode === 'week') selWeekStart = new Date(selWeekStart.getFullYear(), selWeekStart.getMonth(), selWeekStart.getDate() - 7);
+          else { selMonth -= 1; if (selMonth < 0) { selMonth = 11; selYear -= 1; } }
+          renderJournal();
+        });
+        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+          if (periodMode === 'all') periodMode = 'month';
+          if (periodMode === 'week') selWeekStart = new Date(selWeekStart.getFullYear(), selWeekStart.getMonth(), selWeekStart.getDate() + 7);
+          else { selMonth += 1; if (selMonth > 11) { selMonth = 0; selYear += 1; } }
+          renderJournal();
+        });
+        document.getElementById('monthModeBtn').addEventListener('click', () => { periodMode = 'month'; renderJournal(); });
+        document.getElementById('weekModeBtn').addEventListener('click', () => { if (periodMode !== 'week') selWeekStart = getMondayOfDate(new Date()); periodMode = 'week'; renderJournal(); });
+        document.getElementById('allTimeBtn').addEventListener('click', () => { periodMode = periodMode === 'all' ? 'month' : 'all'; renderJournal(); });
+
+        document.getElementById('addAdvanceBtn').addEventListener('click', addAdvanceFromForm);
+        document.getElementById('advanceList').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-del-adv]');
+          if (btn) deleteAdvance(btn.dataset.delAdv);
+        });
+        document.getElementById('advanceList').addEventListener('change', (e) => {
+          const chk = e.target.closest('input[data-mark-adv]');
+          if (!chk) return;
+          const adv = state.advances.find(a => a.id === chk.dataset.markAdv);
+          if (!adv) return;
+          adv.marked = Boolean(chk.checked);
+          saveState();
+          renderJournal();
+        });
+
+        document.getElementById('shiftListContainer').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-act]');
+          if (!btn) return;
+          const shift = state.shifts.find(s => s.id === btn.dataset.id);
+          if (!shift) return;
+          const act = btn.dataset.act;
+          if (act === 'edit') { fillShiftForm(shift, shift.id); switchTab('shift'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else if (act === 'repeat') { fillShiftForm(Object.assign({}, shift, { date: getTodayISO() }), null); switchTab('shift'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else if (act === 'delete') {
+            openModal({
+              title: 'Удалить смену?',
+              text: `Удалить смену от ${formatDateRu(shift.date)}?`,
+              confirmText: 'Удалить',
+              danger: true,
+              onConfirm: () => {
+                state.shifts = state.shifts.filter(s => s.id !== shift.id);
+                if (editingShiftId === shift.id) resetShiftForm();
+                saveState();
+                renderJournal();
+              }
+            });
+          }
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportToCSV);
+        ['rateHour', 'rateDutyPay'].forEach(id => document.getElementById(id).addEventListener('input', updateDutyRatePreview));
+        document.getElementById('taxPercentInput').addEventListener('input', updateTaxChips);
+        document.querySelectorAll('.tax-chip').forEach(btn => btn.addEventListener('click', () => { document.getElementById('taxPercentInput').value = btn.dataset.tax; updateTaxChips(); }));
+        document.querySelectorAll('.cur-btn').forEach(btn => btn.addEventListener('click', () => {
+          document.querySelectorAll('.cur-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.cur-lbl').forEach(el => { el.textContent = btn.dataset.cur; });
+          updateDutyRatePreview();
+        }));
+
+        document.getElementById('saveRatesBtn').addEventListener('click', () => saveRatesFromForm(true));
+        document.getElementById('recalcMonthBtn').addEventListener('click', () => recalculateShifts('month'));
+        document.getElementById('recalcAllBtn').addEventListener('click', () => recalculateShifts('all'));
+        document.getElementById('resetDefaultRatesBtn').addEventListener('click', resetDefaultRatesConfirm);
+
+        document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
+        document.getElementById('importJsonBtn').addEventListener('click', () => {
+          document.getElementById('importJsonFile').value = '';
+          document.getElementById('importJsonFile').click();
+        });
+        document.getElementById('importJsonFile').addEventListener('change', (e) => importJSONFile(e.target.files[0]));
+        document.getElementById('copyJsonBtn').addEventListener('click', copyBackupToClipboard);
+        document.getElementById('pasteJsonToggleBtn').addEventListener('click', async () => {
+          const box = document.getElementById('pasteBackupBox');
+          const ta = document.getElementById('pasteJsonTextarea');
+          const isHidden = box.style.display === 'none';
+          box.style.display = isHidden ? 'block' : 'none';
+          if (isHidden) {
+            ta.value = '';
+            if (navigator.clipboard && navigator.clipboard.readText) {
+              try {
+                const clip = await navigator.clipboard.readText();
+                if (clip && clip.trim().startsWith('{')) ta.value = clip.trim();
+              } catch (e) {}
+            }
+            ta.focus();
+          }
+        });
+        document.getElementById('applyPasteJsonBtn').addEventListener('click', () => {
+          const ta = document.getElementById('pasteJsonTextarea');
+          if (applyBackupText(ta.value)) {
+            document.getElementById('pasteBackupBox').style.display = 'none';
+            ta.value = '';
+          }
+        });
+        document.getElementById('cancelPasteJsonBtn').addEventListener('click', () => {
+          document.getElementById('pasteBackupBox').style.display = 'none';
+        });
+
+        let touchStartY = 0;
+        window.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) {
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (window.scrollY <= 0 && dy > 18 && e.cancelable) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+        document.getElementById('modalOkBtn').addEventListener('click', () => { const cb = modalCallback; closeModal(); if (typeof cb === 'function') cb(); });
+        document.getElementById('confirmModal').addEventListener('click', (e) => { if (e.target.id === 'confirmModal') closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { saveState(); saveDraft(); saveCollapsed(); } });
+        window.addEventListener('pagehide', () => { saveState(); saveDraft(); saveCollapsed(); });
+        window.addEventListener('touchstart', () => { saveState(); saveDraft(); }, { passive: true });
+
+        window.addEventListener('beforeunload', () => { saveState(); saveDraft(); saveCollapsed(); });
+      }
+
+      function applyBackupText(rawText) {
+        try {
+          const parsed = JSON.parse(String(rawText || '').trim());
+          const candidate = parsed.data && parsed.data.settings ? parsed.data : parsed;
+          if (!candidate || !candidate.settings || !Array.isArray(candidate.shifts)) {
+            showToast('Неверный формат бэкапа', 'error');
+            return false;
+          }
+          state = normalizeState(candidate);
+          saveState();
+          applyTheme(state.theme);
+          populateRatesForm();
+          resetShiftForm();
+          renderJournal();
+          showToast(`Восстановлено смен: ${state.shifts.length}`, 'success');
+          return true;
+        } catch (err) {
+          showToast('Ошибка разбора текста бэкапа', 'error');
+          return false;
+        }
+      }
+
+      function copyBackupToClipboard() {
+        const payload = JSON.stringify({ app: 'driver_salary_clean', version: 1, data: state });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload)
+            .then(() => showToast('Бэкап скопирован в буфер обмена', 'success'))
+            .catch(() => showToast('Не удалось скопировать в буфер', 'warning'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = payload;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Бэкап скопирован в буфер обмена', 'success');
+          } catch (e) {
+            showToast('Не удалось скопировать в буфер', 'warning');
+          }
+          ta.remove();
+        }
+      }
+
+      function init() {
+        initTelegramWebApp();
+        applyTheme(state.theme);
+        document.getElementById('advDate').value = getTodayISO();
+        populateRatesForm();
+        fillShiftForm({ date: getTodayISO() }, null);
+        restoreDraft();
+        refreshShiftSummary();
+        updateTimeHelperPreview();
+        renderJournal();
+        bindEvents();
+        hydrateFromIDBOnStart();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
