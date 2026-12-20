@@ -1399,9 +1399,9 @@
         <div class="toggle-card-top">
           <div>
             <div class="toggle-card-title">⚡ Дежурный водитель</div>
-            <div class="toggle-card-sub" id="dutyCardSub">+1 349 ₽ фиксированная доплата</div>
+            <div class="toggle-card-sub" id="dutyCardSub">Отметить факт дежурства в смене</div>
           </div>
-          <div class="switch">
+          <div class="switch green-switch">
             <input type="checkbox" id="shiftDuty">
             <span class="switch-track"></span>
           </div>
@@ -2630,7 +2630,7 @@
         const tax = taxPercent !== undefined ? taxPercent : state.settings.taxPercent;
         const regHours = roundHours(data.regularHours || 0);
         const hourKop = toKopecks(regHours * r.hour);
-        const dutyBonusKop = data.isDuty ? toKopecks(r.dutyPay) : 0;
+        const dutyBonusKop = 0; // Ползунок дежурства только фиксирует факт, в расчёте не участвует
         const mf1Kop = toKopecks((data.mf1 || 0) * r.mf1);
         const mf2Kop = toKopecks((data.mf2 || 0) * r.mf2);
         const mf3Kop = toKopecks((data.mf3 || 0) * r.mf3);
@@ -2655,7 +2655,7 @@
           lines.push({ name: `Часы: <strong>${ratePart}</strong>`, sum: fromKopecks(hourKop), cls: '' });
         }
         if (data.isDuty) {
-          lines.push({ name: 'Дежурный водитель', sum: fromKopecks(dutyBonusKop), cls: 'amber-val' });
+          lines.push({ name: 'Дежурный водитель <strong>(отмечен)</strong>', sum: 0, cls: '' });
         }
         if (mfCount > 0) {
           const parts = [];
@@ -2787,6 +2787,9 @@
         const calc = computeShiftDetails(data, getActiveFormRates(), state.settings.taxPercent);
 
         document.getElementById('dutyCard').classList.toggle('duty-active', data.isDuty);
+        document.getElementById('dutyCardSub').textContent = data.isDuty
+          ? 'Включено: факт дежурства отмечен'
+          : 'Отметить факт дежурства в смене';
         document.getElementById('smileToggleCard').classList.toggle('smile-active', data.isSmile);
         document.getElementById('smileToggleSub').textContent = data.isSmile
           ? 'Включено: факт «Улыбка радуги» отмечен'
@@ -3039,7 +3042,7 @@
                   <div>
                     <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; margin-right:6px;">
                       <input type="checkbox" data-mark-adv="${escapeHTML(a.id)}" ${isMarked ? 'checked' : ''}>
-                      <span>Был</span>
+                      <span>Отмечен (был)</span>
                     </label>
                     <strong>${formatDateRu(a.date)}</strong>${a.note ? ` — ${escapeHTML(a.note)}` : ''}
                   </div>
@@ -3056,7 +3059,7 @@
         const mfTotal = mf1 + mf2 + mf3 + mf4;
         const workRows = [
           { title: `Часы работы — ${formatHoursExact(hoursSum)}`, sub: 'Обычные часы', sum: fromKopecks(hourKop) },
-          { title: `Дежурный водитель — ${dutyCnt} смен`, sub: 'Фикс. доплата', sum: fromKopecks(dutyKop) },
+          { title: `Дежурный водитель — ${dutyCnt} смен`, sub: 'Только отметка факта', sum: 0 },
           { title: `Основные точки МФ 1–4 — ${mfTotal} шт.`, sub: `МФ1: ${mf1} · МФ2: ${mf2} · МФ3: ${mf3} · МФ4: ${mf4}`, sum: fromKopecks(mfKop) },
           { title: `Дополнительные точки — ${extraCnt} шт.`, sub: 'Доп. пункты', sum: fromKopecks(extraKop) },
           { title: `Самовыгруз — ${palletCnt} пал.`, sub: 'Палеты', sum: fromKopecks(palletKop) },
@@ -3159,7 +3162,7 @@
         document.getElementById('advNote').value = '';
         saveState();
         renderJournal();
-        showToast(`Аванс внесён: ${formatMoney(amount)} (в выплатах не учитывается)`, 'success');
+        showToast(`Аванс отмечен: ${formatMoney(amount)} (ни к чему не привязан)`, 'success');
       }
 
       function deleteAdvance(id) {
