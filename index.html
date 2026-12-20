@@ -1876,6 +1876,20 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="accessGateModal" role="dialog" aria-modal="true" style="z-index:150;">
+    <div class="modal-box">
+      <h3 class="modal-title">Доступ для своих</h3>
+      <p class="modal-text">Введите кодовое слово колонны или смены, чтобы открыть калькулятор.</p>
+      <input type="password" id="accessCodeInput" class="text-input" placeholder="Кодовое слово" autocomplete="off">
+      <div id="accessCodeError" style="display:none; color:var(--red); font-size:0.82rem; font-weight:700; margin-top:8px;">
+        Неверный код
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="accessCodeSubmit" style="width:100%;">Войти</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <script>
@@ -3670,6 +3684,68 @@
         }
       }
 
+      const ACCESS_CODE_HASH = '22f57c27058169037421df345b9e0dce361e911cb3808ef7a1cb43584fc4f726';
+      const ACCESS_KEY = 'driver_calc_access_ok_v1';
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text)));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function readAccessFlag() {
+        return new Promise((resolve) => {
+          let localOk = false;
+          try { localOk = window.localStorage && localStorage.getItem(ACCESS_KEY) === '1'; } catch (e) {}
+          if (localOk) { resolve(true); return; }
+
+          if (isTgCloudAvailable() && tg.CloudStorage.getItem) {
+            tg.CloudStorage.getItem(ACCESS_KEY, (err, val) => {
+              resolve(!err && val === '1');
+            });
+          } else {
+            resolve(false);
+          }
+        });
+      }
+
+      function writeAccessFlag() {
+        try { if (window.localStorage) localStorage.setItem(ACCESS_KEY, '1'); } catch (e) {}
+        if (isTgCloudAvailable() && tg.CloudStorage.setItem) {
+          try { tg.CloudStorage.setItem(ACCESS_KEY, '1', () => {}); } catch (e) {}
+        }
+      }
+
+      async function enforceAccessGate() {
+        const ok = await readAccessFlag();
+        if (ok) return;
+
+        const modal = document.getElementById('accessGateModal');
+        const input = document.getElementById('accessCodeInput');
+        const errEl = document.getElementById('accessCodeError');
+        const btn = document.getElementById('accessCodeSubmit');
+        if (!modal || !input || !btn) return;
+
+        modal.classList.add('open');
+        input.focus();
+
+        const check = async () => {
+          const hash = await sha256Hex(input.value.trim());
+          if (hash === ACCESS_CODE_HASH) {
+            writeAccessFlag();
+            errEl.style.display = 'none';
+            modal.classList.remove('open');
+            tgHaptic('success');
+            showToast('Доступ открыт', 'success');
+          } else {
+            errEl.style.display = 'block';
+            tgHaptic('error');
+          }
+        };
+
+        btn.addEventListener('click', check);
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+      }
+
       function init() {
         initTelegramWebApp();
         applyTheme(state.theme);
@@ -3681,7 +3757,7 @@
         updateTimeHelperPreview();
         renderJournal();
         bindEvents();
-        hydrateFromIDBOnStart();
+        hydrateFromIDBOnStart().then(enforceAccessGate);
       }
 
       init();
